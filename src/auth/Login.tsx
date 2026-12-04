@@ -7,7 +7,7 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <main className="min-h-screen bg-[#f8f8f7] text-[#222]">
+    <main className="min-h-screen bg-light-pink text-dark">
       <div className="grid min-h-screen lg:grid-cols-2">
         <section className="relative hidden overflow-hidden lg:block">
           <img
@@ -31,7 +31,7 @@ const Login = () => {
           </div>
         </section>
 
-        <section className="flex min-h-screen items-center justify-center bg-[#fafafa] px-6 py-12 sm:px-10 lg:px-16">
+        <section className="flex min-h-screen items-center justify-center bg-light-pink px-6 py-12 sm:px-10 lg:px-16">
           <div className="w-full max-w-[430px]">
             <div className="mb-8">
               <h2 className="font-serif text-3xl tracking-wide text-dark text-center">

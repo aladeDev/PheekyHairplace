@@ -1,24 +1,44 @@
 import { FiShoppingBag } from "react-icons/fi";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
+import assets from "../assets/assets";
+import PageHero from "../components/PageHero";
+import { Link } from "react-router-dom";
 
 const Wishlist = () => {
   const { addToCart } = useCart();
   const { wishlist, removeFromWishlist } = useWishlist();
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-14 lg:px-10">
+    <>
+      <PageHero
+        eyebrow="Your Favorites"
+        title="Saved for"
+        highlight="your next look."
+        description="Keep the styles you love close and come back whenever you are ready to make them yours."
+        image={assets.woman}
+        imageAlt="Pheeky Hair Place hair collection"
+      >
+        <Link
+          to="/shop"
+          className="inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-hover"
+        >
+          Explore the shop <span aria-hidden="true">→</span>
+        </Link>
+      </PageHero>
+      <section className="min-h-screen bg-light-pink px-6 py-14">
+        <div className="mx-auto max-w-7xl lg:px-10">
       {/* Header */}
       <div className="mb-10">
-        <h1 className="text-4xl font-semibold text-rosco">Wishlist</h1>
+        <h1 className="text-4xl font-semibold text-accent">Wishlist</h1>
         <p className="mt-2 text-gray-500">
           {wishlist.length} {wishlist.length === 1 ? "item" : "items"} saved
         </p>
       </div>
 
       {wishlist.length === 0 ? (
-        <div className="rounded-xl border border-gray-200 py-20 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-rosco">
+        <div className="shop-card text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary">
             <FiShoppingBag className="text-2xl text-white" />
           </div>
 
@@ -35,7 +55,7 @@ const Wishlist = () => {
           {wishlist.map((product) => (
             <article
               key={product.id}
-              className="group flex flex-col  overflow-hidden rounded-lg border border-gray-200 bg-white transition hover:border-gray-300 hover:shadow-sm sm:flex-row sm:items-center"
+              className="shop-card group flex flex-col overflow-hidden border border-primary/20 transition hover:border-primary sm:flex-row sm:items-center"
             >
               <div className="flex h-50 w-full shrink-0 items-center justify-center bg-white sm:h-48 sm:w-48 lg:w-52">
                 <img
@@ -68,7 +88,7 @@ const Wishlist = () => {
 
                   <button
                     onClick={() => addToCart(product)}
-                    className="flex  items-center justify-center gap-2 rounded-lg bg-rosco px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+                    className="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-accent"
                   >
                     <FiShoppingBag />
                     Add to Cart
@@ -80,14 +100,14 @@ const Wishlist = () => {
               <div className="hidden items-center gap-6 px-6 sm:flex">
                 <button
                   onClick={() => removeFromWishlist(product.id)}
-                  className="text-base font-medium text-rosco transition hover:text-red-500 hover:border px-4 py-2 rounded-lg"
+                  className="rounded-lg px-4 py-2 text-base font-medium text-accent transition hover:border hover:text-red-500"
                 >
                   Remove
                 </button>
 
                 <button
                   onClick={() => addToCart(product)}
-                  className="flex items-center gap-2 rounded-lg bg-rosco px-4 py-2 text-base font-semibold text-white shadow-md transition duration-300 hover:opacity-90 hover:shadow-lg"
+                  className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-base font-semibold text-white shadow-md transition duration-300 hover:bg-accent hover:shadow-lg"
                 >
                   <FiShoppingBag />
                   Add to Cart
@@ -97,7 +117,9 @@ const Wishlist = () => {
           ))}
         </div>
       )}
-    </section>
+        </div>
+      </section>
+    </>
   );
 };
 

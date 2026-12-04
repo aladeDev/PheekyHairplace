@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { FiMenu, FiX, FiShoppingBag } from "react-icons/fi";
 import assets from "../assets/assets";
@@ -10,9 +10,17 @@ import { useWishlist } from "../context/WishlistContext";
 const Navbar = () => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 0);
   const { cart } = useCart();
   const { wishlist } = useWishlist();
   const wishlistCount = wishlist.length;
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 0);
+
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
 
   const navLinks = [
     { path: "/", name: "Home" },
@@ -29,7 +37,13 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="sticky top-0 z-50 h-[70px] bg-secondary backdrop-blur border-b border-gray-200 shadow-sm">
+    <nav
+      className={`fixed inset-x-0 top-0 z-50 h-[70px] border-b backdrop-blur transition-colors duration-300 ${
+        isScrolled
+          ? "border-gray-200 bg-white shadow-sm"
+          : "border-transparent bg-transparent shadow-none"
+      }`}
+    >
       <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <img
           src={assets.Logo}

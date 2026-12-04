@@ -1,6 +1,7 @@
 import assets from "../assets/assets";
 import { FiArrowUpRight, FiCheck } from "react-icons/fi";
 import { PiStarFourBold } from "react-icons/pi";
+import PageHero from "../components/PageHero";
 
 const Ourwork = () => {
   const services = [
@@ -55,38 +56,26 @@ const Ourwork = () => {
 
   return (
     <>
-      <section
-        className="relative overflow-hidden bg-cover bg-center bg-no-repeat text-white"
-        style={{ backgroundImage: `url(${assets.woman})` }}
+      <PageHero
+        eyebrow="Selected Work"
+        title="Crafted with intention."
+        highlight="Styled for you."
+        description="From beautifully customized wigs to refined installations and event-ready styling, every look we create is designed to make you feel confident, polished, and effortlessly beautiful."
+        image={assets.woman}
+        imageAlt="Pheeky Hair Place styling"
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/60" />
-        <div className="relative px-6 py-24 md:py-32 lg:px-12 lg:py-40">
-          <div className="flex justify-center items-center flex-col">
-            <h1 className="mt-6 text-2xl leading-[0.95] md:text-4xl lg:text-5xl">
-              Crafted with intention.
-              <span className="text-primary">Styled for you.</span>
-            </h1>
+        <a
+          href="#gallery"
+          className="group inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-hover"
+        >
+          Explore our work
+          <FiArrowUpRight className="transition-transform group-hover:translate-x-1" size={16} />
+        </a>
+      </PageHero>
 
-            <p className="mt-4 text-sm leading-6  text-light md:text-base max-w-2xl text-center">
-              From beautifully customized wigs to refined installations and
-              event-ready styling, every look we create is designed to make you
-              feel confident, polished, and effortlessly beautiful.
-            </p>
-
-            <a
-              href="#gallery"
-              className="mt-10 inline-flex items-center gap-3 bg-primary  transition-all duration-300 text-white px-8 py-3 rounded-md font-medium shadow-lg"
-            >
-              Explore our work
-              <FiArrowUpRight size={16} />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="overflow-hidden bg-[#f6eee6] text-dark">
+      <section className="overflow-hidden bg-light-pink text-dark">
         <div className="mx-auto grid  items-center gap-10 px-6 py-12 lg:grid-cols-2 lg:gap-14 lg:px-10  lg:py-16">
-          <div className="relative">
+          <div className="shop-card relative">
             <div className="overflow-hidden rounded-sm">
               <img
                 src={assets.woman}
@@ -101,8 +90,8 @@ const Ourwork = () => {
               </p>
             </div>
 
-            <div className="absolute -bottom-5 right-5 w-[190px] bg-white px-5 py-4 shadow-lg md:right-[-20px]">
-              <p className="mb-1 text-[9px] font-medium uppercase tracking-[0.2em] text-primary">
+            <div className="absolute -bottom-5 right-5 w-[190px] bg-secondary px-5 py-4 shadow-lg md:right-[-20px]">
+              <p className="mb-1 text-[9px] font-medium uppercase tracking-[0.2em] text-accent">
                 Craft Metrics
               </p>
 
@@ -133,7 +122,7 @@ const Ourwork = () => {
               </p>
             </div>
 
-            <div className="mt-7 bg-white/60 px-6 py-5">
+            <div className="shop-card mt-7">
               <div className="mb-2 flex items-center gap-2">
                 <span className="text-primary">
                   <PiStarFourBold />
@@ -189,7 +178,7 @@ const Ourwork = () => {
         </div>
       </section>
 
-      <section className="bg-light py-20 md:py-28">
+      <section className="bg-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
@@ -234,7 +223,7 @@ const Ourwork = () => {
         </div>
       </section>
 
-      <section id="gallery" className="bg-secondary py-20 md:py-28">
+      <section id="gallery" className="bg-light-pink py-20 md:py-28">
         <div className=" px-6 lg:px-12">
           <div className="flex flex-col lg:justify-center lg:items-center lg:flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="flex justify-center items-center flex-col">
@@ -257,7 +246,7 @@ const Ourwork = () => {
             {gallery.map((src, index) => (
               <div
                 key={index}
-                className={`group relative overflow-hidden ${
+                className={`shop-card group relative overflow-hidden ${
                   index === 0
                     ? "sm:row-span-2 lg:col-span-2 lg:row-span-2"
                     : index === 1
@@ -284,7 +273,7 @@ const Ourwork = () => {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-light py-24 md:py-32">
+      <section className="relative overflow-hidden bg-white py-24 md:py-32">
         <div className="pointer-events-none absolute -right-20 top-10 h-64 w-64 rounded-full border border-[#2D2420]/5" />
         <div className="pointer-events-none absolute -right-10 top-20 h-44 w-44 rounded-full border border-[#2D2420]/5" />
 
@@ -342,10 +331,10 @@ const Ourwork = () => {
               ].map((item) => (
                 <div
                   key={item.number}
-                  className="group border border-primary rounded-xl bg-light p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_15px_40px_rgba(45,36,32,0.08)]"
+                  className="shop-card group border border-primary transition-all duration-300 hover:shadow-[0_15px_40px_rgba(45,36,32,0.08)]"
                 >
                   <div className="flex items-start justify-between">
-                    <span className="text-xl tracking-[0.2em] text-[#C9A227]">
+                    <span className="text-xl tracking-[0.2em] text-primary">
                       {item.number}
                     </span>
 

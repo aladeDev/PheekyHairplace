@@ -136,10 +136,6 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
             >
               Book a Service
             </h2>
-
-            <p className="mt-1 text-xs text-gray-500 sm:text-sm">
-              Fill in your details to schedule your appointment.
-            </p>
           </div>
 
           <button
@@ -183,7 +179,7 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
                     {/* Full Name */}
                     <div>
                       <label htmlFor="fullName" className={labelClass}>
-                        Full Name <span className="text-red-500">*</span>
+                        Full Name 
                       </label>
 
                       <div className="relative">
@@ -208,7 +204,7 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
                     {/* Email */}
                     <div>
                       <label htmlFor="email" className={labelClass}>
-                        Email Address <span className="text-red-500">*</span>
+                        Email Address
                       </label>
 
                       <div className="relative">
@@ -233,7 +229,7 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
                     {/* Phone */}
                     <div className="sm:col-span-2">
                       <label htmlFor="phone" className={labelClass}>
-                        Phone Number <span className="text-red-500">*</span>
+                        Phone Number
                       </label>
 
                       <div className="relative">
@@ -267,7 +263,7 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
                     {/* Service */}
                     <div>
                       <label htmlFor="service" className={labelClass}>
-                        Select Service <span className="text-red-500">*</span>
+                        Select Service
                       </label>
 
                       <div className="relative">
@@ -303,7 +299,7 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
                       <div>
                         <label htmlFor="date" className={labelClass}>
                           Appointment Date{" "}
-                          <span className="text-red-500">*</span>
+                         
                         </label>
 
                         <div className="relative">
@@ -328,7 +324,7 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
                       <div>
                         <label htmlFor="time" className={labelClass}>
                           Appointment Time{" "}
-                          <span className="text-red-500">*</span>
+                         
                         </label>
 
                         <div className="relative">

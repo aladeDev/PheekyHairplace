@@ -2,19 +2,22 @@
 @import "tailwindcss";
 
 :root {
-  /* Primary Colors */
-  --color-primary: #d4af6a;
-  --color-secondary: #FEF1E8;
-  --color-accent: #f1d4a8;
-  
+  /* Brand Colors */
+  --color-primary: #E8A9B8;
+  --color-secondary: #F5DDE3;
+  --color-accent: #C77D91;
+  --color-deep-rose: #D96883;
+  --color-light-pink: #FFF0F3;
 
   /* Neutral Colors */
-  --color-dark: #0a0a0a;
-  --color-light: #fff8f4;
-  --color-border: #e3ddd8;
-  --color-bg-light: #fff8f4;
-  --color-bg-white: #ffffff;
-  --color-hover: #b8924f;
+  --color-dark: #171717;
+  --color-charcoal: #241D1F;
+  --color-light: #FAFAFA;
+  --color-white: #FFFFFF;
+  --color-border: #E5E5E9;
+  --color-bg-light: #F5F5F7;
+  --color-bg-white: #FFFFFF;
+  --color-hover: #D88FA3;
 
   /* Font Family */
   --font-primary: "Cormorant", Garamond, serif;
@@ -23,12 +26,37 @@
 }
 
 @theme {
-  --color-primary: #d4af6a;
-  --color-secondary: #cd9c82;
-  --color-accent: #f1d4a8;
-  --color-dark: #0a0a0a;
-  --color-light: #fff8f4;
-  --color-hover:  #b8924f;
+  /* Brand Colors */
+  --color-primary: #E8A9B8;
+  --color-secondary: #F5DDE3;
+  --color-accent: #C77D91;
+  --color-deep-rose: #D96883;
+  --color-light-pink: #FFF0F3;
+
+  /* Neutral Colors */
+  --color-dark: #171717;
+  --color-charcoal: #241D1F;
+  --color-light: #FAFAFA;
+  --color-white: #FFFFFF;
+  --color-border: #E5E5E9;
+  --color-bg-light: #F5F5F7;
+  --color-bg-white: #FFFFFF;
+  --color-hover: #D88FA3;
+
+  /* Font Family */
+  --font-primary: "Cormorant", Garamond, serif;
+  --font-sans: "Cormorant", Garamond, serif;
+  --font-serif: "Cormorant", Garamond, serif;
+}
+
+.shop-card {
+  background-color: var(--color-white);
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+}
+
+.shop-card:hover {
+  transform: translateY(-0.25rem);
 }
 
 .admin-dashboard {

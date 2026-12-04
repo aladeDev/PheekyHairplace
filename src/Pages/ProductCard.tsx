@@ -17,9 +17,9 @@ const ProductCard = ({ product }: ProductCardProps) => {
   const liked = isInWishlist(product.id);
 
   return (
-    <article className="group relative rounded bg-white p-2 transition-all duration-300 hover:-translate-y-1 lg:p-1.5">
+    <article className="shop-card group relative transition-all duration-300">
       {/* Image */}
-      <div className="relative h-90 overflow-hidden bg-[#f0e3d8] sm:h-90 lg:h-100">
+      <div className="relative h-90 overflow-hidden bg-secondary sm:h-90 lg:h-100">
         <Link to={`/shop/${product.id}`} className="block h-full">
           <img
             src={product.image}
@@ -30,7 +30,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
         {/* Featured */}
         {product.featured && (
-          <span className="absolute bottom-2 left-2 rounded bg-white px-2 py-1 text-[8px] font-semibold uppercase tracking-[0.08em] text-[#57473e]">
+          <span className="absolute bottom-2 left-2 rounded bg-white px-2 py-1 text-[8px] font-semibold uppercase tracking-[0.08em] text-dark">
             Featured
           </span>
         )}
@@ -84,23 +84,23 @@ const ProductCard = ({ product }: ProductCardProps) => {
       <div className="px-2.5 pb-3 pt-3">
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[8px] font-semibold uppercase tracking-[0.12em] text-[#a28673]">
+            <p className="text-[8px] font-semibold uppercase tracking-[0.12em] text-accent">
               Virgin hair collection
             </p>
 
             <Link
               to={`/shop/${product.id}`}
-              className="mt-1 block font-serif text-lg leading-tight text-[#211912] transition hover:opacity-60"
+              className="mt-1 block font-serif text-lg leading-tight text-dark transition hover:opacity-60"
             >
               {product.name}
             </Link>
 
-            <p className="mt-1 text-[8px] font-semibold uppercase tracking-[0.08em] text-[#57473e]">
+            <p className="mt-1 text-[8px] font-semibold uppercase tracking-[0.08em] text-dark/75">
               {product.length}" · {product.category}
             </p>
           </div>
 
-          <span className="flex shrink-0 items-center whitespace-nowrap text-sm font-semibold text-[#211912]">
+          <span className="flex shrink-0 items-center whitespace-nowrap text-sm font-semibold text-dark">
             <TbCurrencyNaira />{product.price.toLocaleString()}
           </span>
         </div>
@@ -111,7 +111,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
             {"★".repeat(Math.floor(product.rating))}
           </div>
 
-          <span className="text-[10px] text-[#8B7C73]">
+          <span className="text-[10px] text-dark/60">
             ({product.reviews})
           </span>
         </div>

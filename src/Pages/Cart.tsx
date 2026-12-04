@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { FiArrowLeft, FiShoppingBag, FiTrash2 } from "react-icons/fi";
 import { TbCurrencyNaira } from "react-icons/tb";
 import { useCart } from "../context/CartContext";
+import assets from "../assets/assets";
+import PageHero from "../components/PageHero";
 
 const Cart = () => {
   const { cart, removeFromCart, clearCart } = useCart();
@@ -9,7 +11,16 @@ const Cart = () => {
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   return (
-    <main className="min-h-screen bg-light text-gray-black">
+    <>
+      <PageHero
+        eyebrow="Your Selection"
+        title="Your cart,"
+        highlight="your next look."
+        description="Review your selected styles and get ready to bring your favorite Pheeky Hair Place pieces home."
+        image={assets.woman}
+        imageAlt="Pheeky Hair Place collection"
+      />
+      <main className="min-h-screen bg-light-pink text-dark">
       <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 lg:px-10">
         <Link
           to="/shop"
@@ -27,10 +38,10 @@ const Cart = () => {
         </h1>
 
         {cart.length === 0 ? (
-          <div className="mt-12 rounded-xl border border-[#E3DDD8] bg-white p-10 text-center">
+          <div className="shop-card mt-12 text-center">
             <FiShoppingBag size={40} className="mx-auto text-primary" />
             <p className="mt-6 text-xl font-medium">Your cart is empty.</p>
-            <p className="mt-2 text-sm text-[#7C6D65]">
+            <p className="mt-2 text-sm text-dark/60">
               Add items from our shop to see them here.
             </p>
             <Link
@@ -44,10 +55,7 @@ const Cart = () => {
           <div className="mt-12 grid gap-8 lg:grid-cols-[1.7fr_0.8fr]">
             <div className="space-y-6">
               {cart.map((item) => (
-                <div
-                  key={item.id}
-                  className="rounded-xl border border-gray bg-light p-4 sm:p-6"
-                >
+                <div key={item.id} className="shop-card">
                   <div className="flex gap-5">
                     {/* Product Image */}
                     <div className="h-28 w-24 shrink-0 overflow-hidden rounded-xl bg-light sm:h-36 sm:w-32">
@@ -68,7 +76,7 @@ const Cart = () => {
                             </p>
                           )}
 
-                          <h2 className="mt-1 text-lg font-semibold text-gray-black">
+                          <h2 className="mt-1 text-lg font-semibold text-dark">
                             {item.name}
                           </h2>
 
@@ -82,7 +90,7 @@ const Cart = () => {
                         {/* Remove */}
                         <button
                           onClick={() => removeFromCart(item.id)}
-                          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E3DDD8] text-[#7C6D65] transition  hover:text-light hover:bg-primary"
+                          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/30 text-dark/60 transition hover:bg-primary hover:text-light"
                           aria-label={`Remove ${item.name}`}
                         >
                           <FiTrash2 size={16} />
@@ -115,7 +123,7 @@ const Cart = () => {
               ))}
             </div>
 
-            <div className="rounded-xl border border-[#E3DDD8] bg-light p-6 h-65">
+            <div className="shop-card h-65">
               <h2 className="text-2xl font-semibold">Order Summary</h2>
               <div className="mt-8 space-y-4 text-sm text-dark">
                 <div className="flex items-center justify-between">
@@ -142,7 +150,8 @@ const Cart = () => {
           </div>
         )}
       </div>
-    </main>
+      </main>
+    </>
   );
 };
 

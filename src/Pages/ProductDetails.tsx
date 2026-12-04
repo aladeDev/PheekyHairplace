@@ -8,6 +8,8 @@ import { useWishlist } from "../context/WishlistContext";
 import { BiPlus } from "react-icons/bi";
 import { FaMinus } from "react-icons/fa6";
 import ProductRating from "./ProductRating";
+import assets from "../assets/assets";
+import PageHero from "../components/PageHero";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -36,23 +38,42 @@ const ProductDetails = () => {
 
   if (!product) {
     return (
-      <main className="flex min-h-screen items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-4xl">Product Not Found</h1>
+      <>
+        <PageHero
+          eyebrow="Curated Collection"
+          title="Find your"
+          highlight="signature style."
+          description="Browse our luxury hair collection and discover a look that feels like you."
+          image={assets.woman}
+          imageAlt="Pheeky Hair Place hair collection"
+        />
+        <main className="flex min-h-[50vh] items-center justify-center bg-light-pink">
+          <div className="shop-card text-center">
+            <h1 className="text-4xl">Product Not Found</h1>
 
-          <Link
-            to="/shop"
-            className="mt-5 inline-block border border-dark px-6 py-3 text-xs"
-          >
-            Back to Shop
-          </Link>
-        </div>
-      </main>
+            <Link
+              to="/shop"
+              className="mt-5 inline-block border border-dark px-6 py-3 text-xs"
+            >
+              Back to Shop
+            </Link>
+          </div>
+        </main>
+      </>
     );
   }
 
   return (
-    <main className="min-h-screen bg-light">
+    <>
+      <PageHero
+        eyebrow={product.category}
+        title="Your next"
+        highlight="signature style."
+        description={product.description}
+        image={product.image || assets.woman}
+        imageAlt={product.name}
+      />
+      <main className="min-h-screen bg-light-pink">
       <div className="mx-auto max-w-7xl px-6 py-10 md:px-10 lg:px-14">
         <Link to="/shop" className="mb-8 flex items-center gap-2 text-xs dark">
           <FiArrowLeft size={14} />
@@ -61,7 +82,7 @@ const ProductDetails = () => {
 
         <div className="grid gap-12 lg:grid-cols-2">
           {/* Image */}
-          <div className="aspect-4/5 overflow-hidden bg-light">
+          <div className="shop-card aspect-4/5 overflow-hidden bg-light">
             <img
               src={product.image}
               alt={product.name}
@@ -185,7 +206,8 @@ const ProductDetails = () => {
           </div>
         </div>
       </div>
-    </main>
+      </main>
+    </>
   );
 };
 

@@ -1,6 +1,7 @@
 import { BsStars } from "react-icons/bs";
 import assets from "../assets/assets";
 import { FiAward, FiEdit3, FiShield, FiTarget } from "react-icons/fi";
+import PageHero from "../components/PageHero";
 
 const About = () => {
   const milestones = [
@@ -79,99 +80,26 @@ const About = () => {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-accent">
-        <img
-          src={assets.woman}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-center md:hidden"
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#241E1A]/75 via-[#241E1A]/30 to-[#241E1A]/60 md:hidden" />
-        <div className="mx-auto grid min-h-[620px] max-w-7xl items-center gap-12 px-6 py-16 md:px-10 lg:grid-cols-2 lg:gap-16 lg:px-12">
-          <div className="relative z-10 max-w-2xl">
-            <div className="mb-4 inline-flex :items-center rounded-full border border-primary  px-3 py-1.5 backdrop-blur-sm">
-              <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-light">
-                The Pheeky Philosophy
-              </span>
-            </div>
-
-            <h2 className="font-serif text-[48px] italic leading-[0.98] tracking-[-0.03em] text-light sm:text-[58px] md:text-[64px] lg:text-[68px] lg:text-white">
-              We create hair that
-              <br />
-              makes you feel
-              <br />
-              <span className="font-serif italic text-primary">confident.</span>
-            </h2>
-
-            {/* Description */}
-            <p className="mt-7 max-w-xl text-[15px] leading-5 text-light md:text-[14px] lg:text-white">
-              At Pheeky Hair Place, we believe every hairstyle should reflect
-              your personality and confidence. Through exceptional
-              craftsmanship, premium products, and personalized care, we create
-              beautiful, lasting looks that make every visit a luxurious and
-              memorable experience.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-7">
-              <a className="inline-flex items-center justify-center rounded-xl border-1 border-primary px-7 py-3 text-[10px] uppercase tracking-[0.16em] text-light font-semibold transition-all duration-300 hover:bg-[#E2C45C]">
-                View Our Work
-              </a>
-            </div>
-
-            <div className="mt-10 flex flex-wrap gap-8 border-t border-[#DED3CA] pt-7 sm:gap-12">
-              <div>
-                <p className="font-serif text-2xl text-light">6,200+</p>
-                <p className="mt-1 text-[8px] uppercase tracking-[0.14em] text-light">
-                  Crowns Sculpted
-                </p>
-              </div>
-
-              <div>
-                <p className="font-serif text-2xl text-white">100%</p>
-                <p className="mt-1 text-[8px] uppercase tracking-[0.14em] text-white">
-                  Scalp-First Care
-                </p>
-              </div>
-
-              <div>
-                <p className="font-serif text-2xl text-white">2 Cities</p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-white">
-                  Lagos & London
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* RIGHT IMAGE */}
-          <div className="relative mx-auto hidden w-full max-w-[470px] md:block lg:ml-auto">
-            <div className="relative overflow-hidden rounded-t-[50%] rounded-b-[8px]">
-              <img
-                src={assets.woman}
-                alt="Pheeky Hair Place"
-                className="h-[380px] w-full object-cover object-center sm:h-[500px]"
-              />
-
-              {/* Bottom Info Card */}
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between bg-[#F8F1EB]/95 px-4 py-4 backdrop-blur-sm">
-                <div>
-                  <p className="text-[8px] font-semibold uppercase tracking-[0.16em] text-[#8B6B43]">
-                    Private Atelier
-                  </p>
-
-                  <p className="mt-1 font-serif text-sm text-[#302822]">
-                    Est. 2018 · Victoria Island · Mayfair
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="The Pheeky Philosophy"
+        title="Beauty begins with"
+        highlight="how you feel."
+        description="At Pheeky Hair Place, we believe every hairstyle should reflect your personality and confidence. Through exceptional craftsmanship, premium products, and personalized care, we create beautiful, lasting looks that make every visit a luxurious and memorable experience."
+        image={assets.woman}
+        imageAlt="Pheeky Hair Place stylist"
+      >
+        <a
+          href="/our-work"
+          className="inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-hover"
+        >
+          View Our Work <span aria-hidden="true">→</span>
+        </a>
+      </PageHero>
 
       <section className="bg-secondary py-14 md:py-20">
         <div className=" mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-            <div className="lg:col-span-3 bg-light shadow rounded-lg p-8 md:p-10 flex flex-col justify-center min-h-[260px]">
+            <div className="shop-card lg:col-span-3 flex min-h-[260px] flex-col justify-center shadow">
               <div className="mb-5 text-primary text-xl">
                 <BsStars />
               </div>
@@ -188,7 +116,7 @@ const About = () => {
               </p>
             </div>
 
-            <div className="lg:col-span-2 h-[260px] overflow-hidden rounded-lg">
+            <div className="shop-card lg:col-span-2 h-[260px] overflow-hidden">
               <img
                 src={assets.woman}
                 alt="Luxury hair"
@@ -198,7 +126,7 @@ const About = () => {
           </div>
 
           <div className="flex flex-col-reverse lg:grid lg:grid-cols-5 gap-4 mt-4">
-            <div className="lg:col-span-2 h-[225px] md:h-[260px] overflow-hidden rounded-lg">
+            <div className="shop-card lg:col-span-2 h-[225px] overflow-hidden md:h-[260px]">
               <img
                 src={assets.woman}
                 alt="Luxury hair care products"
@@ -206,12 +134,12 @@ const About = () => {
               />
             </div>
 
-            <div className="lg:col-span-3  bg-dark rounded-lg px-8 md:px-10 py-10 md:py-12 flex  flex-col justify-center min-h-[225px] md:min-h-[260px]">
+            <div className="shop-card lg:col-span-3 flex min-h-[225px] flex-col justify-center md:min-h-[260px]">
               <h2 className="text-2xl md:text-[25px] text-primary mb-3">
                 Our Vision
               </h2>
 
-              <p className="max-w-2xl text-[11px] md:text-xs leading-5 text-white">
+              <p className="max-w-2xl text-[11px] leading-5 text-dark md:text-xs">
                 To become the global benchmark for luxury hair sanctuaries,
                 where innovation meets tradition. We envision a future where
                 hair care is not just a service, but a ritual of self-love and
@@ -219,7 +147,7 @@ const About = () => {
               </p>
 
               <div className="flex items-center gap-3 mt-6">
-                <span className="text-[8px] tracking-[0.25em] text-primary uppercase">
+                <span className="text-[8px] tracking-[0.25em] text-accent uppercase">
                   Looking Toward 2030
                 </span>
               </div>
@@ -245,7 +173,7 @@ const About = () => {
             {pillars.map((pillar) => (
               <div
                 key={pillar.number}
-                className="group flex min-h-[270px] flex-col justify-between bg-white p-5 shadow-[0_1px_4px_rgba(0,0,0,0.04)] transition duration-300 hover:-translate-y-1 hover:shadow-md"
+                className="shop-card group flex min-h-[270px] flex-col justify-between shadow-[0_1px_4px_rgba(0,0,0,0.04)] transition duration-300 hover:shadow-md"
               >
                 <div>
                   {/* Top */}
@@ -269,7 +197,7 @@ const About = () => {
                   </p>
                 </div>
 
-                <div className="mt-8 flex items-center gap-2 text-[13px] font-medium tracking-wide text-[#8b7454]">
+                <div className="mt-8 flex items-center gap-2 text-[13px] font-medium tracking-wide text-accent">
                   <span>{pillar.footer}</span>
                 </div>
               </div>
@@ -284,7 +212,7 @@ const About = () => {
             <div className="relative">
               <div className="absolute -left-4 -top-4 w-full h-full border border-primary rounded-xl" />
 
-              <div className="relative overflow-hidden rounded-xl">
+              <div className="shop-card relative overflow-hidden rounded-xl">
                 <img
                   src={assets.wig1}
                   alt="Founder"
@@ -313,7 +241,7 @@ const About = () => {
                 individual beauty and lifestyle.
               </p>
 
-              <div className="grid grid-cols-2 gap-10 mt-12 pt-4 border-t border-gray-400">
+              <div className="mt-12 grid grid-cols-2 gap-10 border-t border-primary/30 pt-4">
                 <div>
                   <h3 className="text-4xl text-primary font-light">5+</h3>
                   <p className="uppercase text-xs tracking-[0.25em] mt-2 text-dark">
@@ -367,7 +295,7 @@ const About = () => {
                       {item.title}
                     </h3>
 
-                    <p className="mt-3 text-gray-600 leading-7 text-sm">
+                    <p className="mt-3 text-sm leading-7 text-dark/70">
                       {item.description}
                     </p>
                   </div>
@@ -393,7 +321,7 @@ const About = () => {
                 The Collective
               </h2>
 
-              <p className="mt-4 max-w-md text-xs leading-5 text-gray-700 md:text-sm">
+              <p className="mt-4 max-w-md text-xs leading-5 text-dark/75 md:text-sm">
                 Meet the artisans who define our aesthetic. A hand-picked group
                 of specialists dedicated to their craft.
               </p>
@@ -403,7 +331,7 @@ const About = () => {
           <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
             {artists.map((artist) => (
               <div key={artist.name} className="group">
-                <div className="relative aspect-[0.82] overflow-hidden rounded-md bg-gray-100">
+                <div className="shop-card relative aspect-[0.82] overflow-hidden bg-gray-100">
                   <img
                     src={artist.image}
                     alt={artist.name}

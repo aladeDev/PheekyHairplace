@@ -3,7 +3,7 @@ import { FiMail } from "react-icons/fi";
 
 const Footer = () => {
   return (
-    <footer className="bg-light-gray text-black bg-secondary">
+    <footer className="bg-charcoal text-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-14">
           {/* Brand */}
@@ -14,7 +14,7 @@ const Footer = () => {
               HAIR PLACE
             </h2>
 
-            <p className="mt-6 text-gray-600 leading-7 text-sm max-w-xs">
+            <p className="mt-6 max-w-xs text-sm leading-7 text-white/70">
               Redefining beauty through luxury hair styling, premium wigs,
               flawless installations, and world-class craftsmanship.
             </p>
@@ -56,27 +56,27 @@ const Footer = () => {
               Collections
             </h3>
 
-            <ul className="mt-6 space-y-4 text-gray-600">
+            <ul className="mt-6 space-y-4 text-white/70">
               <li>
-                <a href="#" className="hover:text-black transition">
+                <a href="#" className="transition hover:text-primary">
                   Luxury Wigs
                 </a>
               </li>
 
               <li>
-                <a href="#" className="hover:text-black transition">
+                <a href="#" className="transition hover:text-primary">
                   Ready-to-Wear
                 </a>
               </li>
 
               <li>
-                <a href="#" className="hover:text-black transition">
+                <a href="#" className="transition hover:text-primary">
                   Hair Extensions
                 </a>
               </li>
 
               <li>
-                <a href="#" className="hover:text-black transition">
+                <a href="#" className="transition hover:text-primary">
                   Hair Care
                 </a>
               </li>
@@ -89,27 +89,27 @@ const Footer = () => {
               Services
             </h3>
 
-            <ul className="mt-6 space-y-4 text-gray-600">
+            <ul className="mt-6 space-y-4 text-white/70">
               <li>
-                <a href="#" className="hover:text-black transition">
+                <a href="#" className="transition hover:text-primary">
                   Wig Installation
                 </a>
               </li>
 
               <li>
-                <a href="#" className="hover:text-black transition">
+                <a href="#" className="transition hover:text-primary">
                   Bridal Styling
                 </a>
               </li>
 
               <li>
-                <a href="#" className="hover:text-black transition">
+                <a href="#" className="transition hover:text-primary">
                   Hair Treatment
                 </a>
               </li>
 
               <li>
-                <a href="#" className="hover:text-black transition">
+                <a href="#" className="transition hover:text-primary">
                   Consultations
                 </a>
               </li>
@@ -122,7 +122,7 @@ const Footer = () => {
               Visit Us
             </h3>
 
-            <div className="mt-6 space-y-4 text-gray-600 leading-7">
+            <div className="mt-6 space-y-4 leading-7 text-white/70">
               <p>
                 Ogbomoso,
                 <br />
@@ -137,15 +137,15 @@ const Footer = () => {
         </div>
 
         {/* Bottom */}
-        <div className="mt-24 border-t border-gray-300 pt-6 flex flex-col md:flex-row items-center justify-between text-xs text-gray-500">
+        <div className="mt-24 flex flex-col items-center justify-between border-t border-primary/40 pt-6 text-xs text-white/60 md:flex-row">
           <p>© 2026 PHEEKY HAIR PLACE. BEAUTY IN EVERY STRAND.</p>
 
           <div className="flex gap-8 mt-4 md:mt-0">
-            <a href="#" className="hover:text-black transition">
+            <a href="#" className="transition hover:text-primary">
               Privacy Policy
             </a>
 
-            <a href="#" className="hover:text-black transition">
+            <a href="#" className="transition hover:text-primary">
               Terms of Service
             </a>
           </div>

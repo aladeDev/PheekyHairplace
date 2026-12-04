@@ -6,6 +6,8 @@ import ProductCard from "./ProductCard";
 import { IoIosArrowBack } from "react-icons/io";
 import { IoIosArrowForward } from "react-icons/io";
 import ShopToolbar from "./ShopToolbar";
+import PageHero from "../components/PageHero";
+import assets from "../assets/assets";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -96,26 +98,19 @@ const Shop = () => {
   };
 
   return (
-    <main className="min-h-screen bg-light text-gray-black">
-      <section className="mx-auto max-w-7xl px-6 pb-12 pt-16 md:px-10 lg:px-14">
-        <p className="text-[9px] font-semibold uppercase tracking-[0.35em] text-primary">
-          Curated Collection
-        </p>
-
-        <h1 className="mt-3 text-5xl leading-none md:text-6xl lg:text-7xl">
-          The Art of Hair
-        </h1>
-
-        <p className="mt-5 max-w-2xl text-xs leading-6 text-gray-black/80 md:text-sm">
-          Discover our curated collection of premium wigs, hair units, and
-          signature styles designed for effortless elegance and timeless beauty.
-        </p>
-
-        {/* Search */}
-        <div className="relative mt-8 max-w-sm">
+    <>
+      <PageHero
+        eyebrow="Curated Collection"
+        title="The art of"
+        highlight="beautiful hair."
+        description="Discover our curated collection of premium wigs, hair units, and signature styles designed for effortless elegance and timeless beauty."
+        image={assets.woman}
+        imageAlt="Pheeky Hair Place hair collection"
+      >
+        <div className="relative w-full max-w-sm">
           <FiSearch
             size={14}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-secondary"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-accent"
           />
 
           <input
@@ -126,20 +121,21 @@ const Shop = () => {
               setPage(1);
             }}
             placeholder="Search our collection..."
-            className="h-10 w-full border border-gray bg-white pl-9 pr-9 text-xs outline-none transition focus:border-dark"
+            className="h-12 w-full rounded-full border border-primary/40 bg-white/90 pl-10 pr-10 text-xs outline-none transition focus:border-accent"
           />
 
           {search && (
             <button
               onClick={() => setSearch("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-dark/60"
             >
               <FiX size={13} />
             </button>
           )}
         </div>
-      </section>
+      </PageHero>
 
+      <main className="min-h-screen bg-light-pink text-dark">
       <section className="mx-auto max-w-7xl px-6 pb-20 md:px-10 lg:px-14">
         <div className="min-w-0">
           <ShopToolbar
@@ -218,7 +214,8 @@ const Shop = () => {
           close={() => setMobileFilters(false)}
         />
       )}
-    </main>
+      </main>
+    </>
   );
 };
 
@@ -275,7 +272,7 @@ const MobileFilterPanel = ({
 }: MobileFilterPanelProps) => {
   return (
     <div className="fixed inset-0 z-50 bg-black/30">
-      <div className="absolute left-1/2 top-5 max-h-[90vh] w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 overflow-y-auto rounded-2xl bg-light p-6 shadow-2xl md:p-8">
+      <div className="absolute left-1/2 top-5 max-h-[90vh] w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 overflow-y-auto rounded-2xl bg-light-pink p-6 shadow-2xl md:p-8">
         <div className="mb-8 flex items-center justify-between">
           <h2
             className="font-serif text-3xl italic text-dark"
