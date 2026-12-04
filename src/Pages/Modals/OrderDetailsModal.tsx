@@ -1,5 +1,5 @@
 import React from "react";
-import { FiCheck, FiShoppingBag, FiUser, FiX } from "react-icons/fi";
+import { FiCheck, FiShoppingBag, FiUser } from "react-icons/fi";
 
 export type OrderStatus =
   | "Pending Approval"

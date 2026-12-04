@@ -413,14 +413,14 @@ const Payments: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {/* <button
+              <button
                 type="button"
                 onClick={exportCSV}
                 className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#e9e5dc] px-3 text-xs font-medium transition hover:bg-[#faf7ef]"
               >
                 <FiDownload size={14} />
                 Download Audit CSV
-              </button> */}
+              </button>
 
               <button
                 type="button"

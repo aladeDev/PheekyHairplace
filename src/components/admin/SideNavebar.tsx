@@ -3,18 +3,14 @@ import type { IconType } from "react-icons";
 
 import {
   FiActivity,
-  FiBarChart2,
   FiBell,
   FiBox,
   FiCalendar,
   FiCreditCard,
   FiGrid,
-  FiScissors,
   FiSettings,
   FiShoppingBag,
   FiStar,
-  FiTag,
-  FiUsers,
 } from "react-icons/fi";
 
 type SidebarLink = {

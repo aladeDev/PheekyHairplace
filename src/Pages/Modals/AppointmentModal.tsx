@@ -4,14 +4,10 @@ import {
   FiCheckCircle,
   FiClock,
   FiCreditCard,
-  FiMail,
   FiMapPin,
   FiMessageSquare,
-  FiPhone,
   FiRefreshCw,
-  FiScissors,
   FiUser,
-  FiX,
   FiXCircle,
 } from "react-icons/fi";
 
@@ -78,7 +74,6 @@ const DetailCard: React.FC<{
 
 const AppointmentModal: React.FC<AppointmentModalProps> = ({
   appointment,
-  statusStyle,
   onClose,
   onUpdateStatus,
 }) => (

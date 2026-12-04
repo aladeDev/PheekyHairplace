@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { FiPackage, FiPlus, FiTrendingUp, FiX } from "react-icons/fi";
+import { FiPackage, FiPlus } from "react-icons/fi";
 
 export interface StockAdjustmentWig {
   id: number;
