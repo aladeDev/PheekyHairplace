@@ -62,6 +62,8 @@
 .admin-dashboard {
   --admin-muted: #6b6258;
   --admin-border: var(--color-border);
+  --admin-accent-soft: var(--color-secondary);
+  --admin-accent: var(--color-accent);
 }
 
 .admin-dashboard [class~="text-gray-400"],

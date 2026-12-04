@@ -270,7 +270,7 @@ const Overview: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <label className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-[15px] font-semibold text-light transition hover:bg-hover">
+            <label className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-[15px] font-semibold text-dark transition hover:bg-hover">
               <FiCalendar size={13} />
               <select
                 aria-label="Revenue date range"
@@ -295,7 +295,7 @@ const Overview: React.FC = () => {
 
             <button
               onClick={exportReport}
-              className="flex items-center gap-1.5 rounded-lg bg-primary hover:bg-hover px-3 py-2 cursor-pointer text-[15px] font-semibold text-light transition"
+              className="flex items-center gap-1.5 rounded-lg bg-primary hover:bg-hover px-3 py-2 cursor-pointer text-[15px] font-semibold text-dark transition"
             >
               <FiDownload size={13} />
               Export Report
@@ -340,7 +340,7 @@ const Overview: React.FC = () => {
                 onClick={() => navigate("/admin/settings")}
                 className="flex items-center gap-1.5 rounded-sm bg-primary hover:bg-hover cursor-pointer px-3 py-2 text-[9px] font-semibold text-white"
               >
-                <FiScissors size={13} className="text-white]" />
+                <FiScissors size={13} className="text-white" />
                 Add Stylist
               </button>
             </div>
@@ -392,7 +392,7 @@ const Overview: React.FC = () => {
                   className={`rounded-md px-2 py-1 text-[8px] ${
                     period === "week"
                       ? "bg-white font-semibold text-[#4e4841] shadow-sm"
-                      : "text-[#9b948c]"
+                      : "text-accent"
                   }`}
                 >
                   Week
@@ -403,7 +403,7 @@ const Overview: React.FC = () => {
                   className={`rounded-md px-2 py-1 text-[8px] ${
                     period === "month"
                       ? "bg-white font-semibold text-[#4e4841] shadow-sm"
-                      : "text-[#9b948c]"
+                      : "text-accent"
                   }`}
                 >
                   Month
@@ -414,7 +414,7 @@ const Overview: React.FC = () => {
                   className={`rounded-md px-2 py-1 text-[10px] ${
                     period === "year"
                       ? "bg-white font-semibold text-[#4e4841] shadow-sm"
-                      : "text-[#9b948c]"
+                      : "text-accent"
                   }`}
                 >
                   Year
@@ -437,8 +437,8 @@ const Overview: React.FC = () => {
                   y1="0"
                   y2="1"
                 >
-                  <stop offset="0%" stopColor="#c89a48" stopOpacity="0.24" />
-                  <stop offset="100%" stopColor="#c89a48" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#E8A9B8" stopOpacity="0.28" />
+                  <stop offset="100%" stopColor="#E8A9B8" stopOpacity="0" />
                 </linearGradient>
               </defs>
 
@@ -460,7 +460,7 @@ const Overview: React.FC = () => {
                       x={plotLeft - 8}
                       y={y + 3}
                       textAnchor="end"
-                      fill="#9b948c"
+                      fill="#C77D91"
                       fontSize="12"
                     >
                       {formatRevenueInThousands(value)}
@@ -474,7 +474,7 @@ const Overview: React.FC = () => {
               <path
                 d={linePath}
                 fill="none"
-                stroke="#b38332"
+                stroke="#C77D91"
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -486,7 +486,7 @@ const Overview: React.FC = () => {
                   x2={chartPoints[hoveredPoint].x}
                   y1={chartPoints[hoveredPoint].y}
                   y2={plotBottom}
-                  stroke="#c9a665"
+                  stroke="#F5DDE3"
                   strokeDasharray="3 4"
                 />
               )}
@@ -500,8 +500,8 @@ const Overview: React.FC = () => {
                       cx={x}
                       cy={y}
                       r={hoveredPoint === index ? "5.5" : "3.5"}
-                      fill={hoveredPoint === index ? "#292624" : "#c89a48"}
-                      stroke="#a77b27"
+                      fill={hoveredPoint === index ? "#171717" : "#E8A9B8"}
+                      stroke="#C77D91"
                       strokeWidth="2"
                       onMouseEnter={() => setHoveredPoint(index)}
                       onMouseLeave={() => setHoveredPoint(null)}
@@ -520,7 +520,7 @@ const Overview: React.FC = () => {
 
             {hoveredPoint !== null && chartPoints[hoveredPoint] && (
               <div
-                className="pointer-events-none absolute -translate-x-1/2 rounded-xl bg-[#11100e] px-3 py-2 text-white shadow-lg"
+                className="pointer-events-none absolute -translate-x-1/2 rounded-xl bg-charcoal px-3 py-2 text-white shadow-lg"
                 style={{
                   left: `${Math.max(
                     (chartPoints[hoveredPoint].x / chartWidth) * 100 - 20,
@@ -586,7 +586,7 @@ const Overview: React.FC = () => {
               className="h-full w-full rounded-full"
               style={{
                 background:
-                  "conic-gradient(#8c681e 0deg 198deg, #f0c879 198deg 360deg)",
+                  "conic-gradient(#C77D91 0deg 198deg, #F5DDE3 198deg 360deg)",
               }}
             />
 
@@ -602,7 +602,7 @@ const Overview: React.FC = () => {
           <div className="mt-14 grid grid-cols-2 gap-2">
             <div className="rounded-lg bg-[#faf8f4] px-2.5 py-2">
               <div className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#8c681e]" />
+                <span className="h-2 w-2 rounded-full bg-accent" />
                 <span className="text-[15px] text-dark">Confirmed</span>
               </div>
 
@@ -613,7 +613,7 @@ const Overview: React.FC = () => {
 
             <div className="rounded-lg bg-[#faf8f4] px-2.5 py-2">
               <div className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#f0c879]" />
+                <span className="h-2 w-2 rounded-full bg-secondary" />
                 <span className="text-[15px] text-dark">Other bookings</span>
               </div>
 
@@ -645,7 +645,7 @@ const Overview: React.FC = () => {
 
             <button
               type="button"
-              className="flex shrink-0 items-center gap-1 text-xs font-semibold text-[#805b14] transition-colors hover:text-[#b68a35] sm:text-sm"
+              className="flex shrink-0 items-center gap-1 text-xs font-semibold text-accent transition-colors hover:text-hover sm:text-sm"
             >
               <span className="hidden sm:inline">Service Menu</span>
               <span className="sm:hidden">Menu</span>
@@ -687,7 +687,7 @@ const Overview: React.FC = () => {
             </p>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
               <span className="font-semibold text-dark ">1h 45m</span>
-              <span className="font-semibold text-[#946b19] text-xs">
+              <span className="font-semibold text-accent text-xs">
                 98.4% Client Satisfaction
               </span>
             </div>
@@ -713,7 +713,7 @@ const Overview: React.FC = () => {
 
             <button
               type="button"
-              className="flex shrink-0 items-center gap-1 text-xs font-semibold text-[#805b14] transition-colors hover:text-[#b68a35] sm:text-sm"
+              className="flex shrink-0 items-center gap-1 text-xs font-semibold text-accent transition-colors hover:text-hover sm:text-sm"
             >
               View All
               <FiArrowRight size={17} />
@@ -739,7 +739,7 @@ const Overview: React.FC = () => {
                     </h3>
 
                     {wig.hot && (
-                      <span className="rounded-[4px] bg-[#ffe1a8] px-2 py-0.5 text-[10px] font-bold text-[#805b14]">
+                      <span className="rounded-[4px] bg-secondary px-2 py-0.5 text-[10px] font-bold text-accent">
                         HOT
                       </span>
                     )}
@@ -784,7 +784,7 @@ const Overview: React.FC = () => {
           <button
             type="button"
             onClick={() => setCurrentPage(1)}
-            className="flex shrink-0 items-center gap-1 text-xs font-medium text-[#9b702e] transition hover:text-[#c49a50]"
+            className="flex shrink-0 items-center gap-1 text-xs font-medium text-accent transition hover:text-hover"
           >
             View All
             <FiArrowRight size={14} />

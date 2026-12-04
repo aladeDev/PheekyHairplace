@@ -25,7 +25,7 @@ const Performance: React.FC = () => {
               <span className="text-[9px] font-semibold uppercase tracking-[0.14em] text-[#6b6258]">
                 {label}
               </span>
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FEF1E8] text-hover">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-secondary text-accent">
                 <Icon size={16} />
               </div>
             </div>
@@ -49,7 +49,7 @@ const Performance: React.FC = () => {
                   {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"][index]}
                 </span>
                 <div
-                  className="w-full rounded-t-xl bg-gradient-to-t from-[#b8924f] to-primary"
+                  className="w-full rounded-t-xl bg-gradient-to-t from-accent to-primary"
                   style={{ height: `${height}%` }}
                 />
               </div>
