@@ -66,10 +66,9 @@ const Ourwork = () => {
       >
         <a
           href="#gallery"
-          className="group inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-hover"
+          className="group inline-flex items-center gap-3 rounded-md bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-hover"
         >
           Explore our work
-          <FiArrowUpRight className="transition-transform group-hover:translate-x-1" size={16} />
         </a>
       </PageHero>
 
@@ -104,14 +103,14 @@ const Ourwork = () => {
           </div>
 
           <div className="flex flex-col justify-center lg:pl-4">
-            <p className="mb-3 text-[12px] uppercase tracking-[0.35em] text-primary">
+            <p className="mb-3 text-[15px] uppercase tracking-[0.35em] text-accent">
               The Transformation
             </p>
 
             <h2 className="font-serif  italic text-5xl leading-[0.95] text-dark md:text-6xl">
               From vision
               <br />
-              <span className="italic text-primary">to finished look.</span>
+              <span className="italic text-accent">to finished look.</span>
             </h2>
 
             <div className="mt-8 border-l border-primary pl-5">
@@ -146,7 +145,7 @@ const Ourwork = () => {
       <section className="bg-secondary py-20 md:py-28">
         <div className=" px-6 lg:px-12">
           <div className="flex justify-center items-center flex-col mb-6">
-            <p className="text-xs uppercase tracking-[0.35em] text-primary">
+            <p className="text-xl uppercase tracking-[0.35em] text-accent">
               Signature Services
             </p>
 
@@ -161,7 +160,7 @@ const Ourwork = () => {
                 key={service.number}
                 className="group grid gap-6 py-10 md:grid-cols-[100px_1fr_1fr] md:items-center md:py-12"
               >
-                <span className="text-sm tracking-[0.2em] text-primary">
+                <span className="text-sm tracking-[0.2em] text-">
                   {service.number}
                 </span>
 
@@ -178,12 +177,11 @@ const Ourwork = () => {
         </div>
       </section>
 
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-light-pink py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
-              light
-              <p className="text-xs uppercase tracking-[0.35em] text-primary">
+              <p className="text-2xl uppercase tracking-[0.35em] text-accent">
                 Our Process
               </p>
               <h2 className="mt-4 text-2xl leading-tight md:text-3xl lg:text-5xl">
@@ -223,11 +221,11 @@ const Ourwork = () => {
         </div>
       </section>
 
-      <section id="gallery" className="bg-light-pink py-20 md:py-28">
+      <section id="gallery" className="bg-secondary py-20 md:py-28">
         <div className=" px-6 lg:px-12">
           <div className="flex flex-col lg:justify-center lg:items-center lg:flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="flex justify-center items-center flex-col">
-              <p className="text-xs uppercase tracking-[0.35em] text-primary">
+              <p className="text-xl uppercase tracking-[0.35em] text-accent">
                 Selected Work
               </p>
 
@@ -246,7 +244,7 @@ const Ourwork = () => {
             {gallery.map((src, index) => (
               <div
                 key={index}
-                className={`shop-card group relative overflow-hidden ${
+                className={`rounded-md group relative overflow-hidden ${
                   index === 0
                     ? "sm:row-span-2 lg:col-span-2 lg:row-span-2"
                     : index === 1
@@ -273,16 +271,15 @@ const Ourwork = () => {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-white py-24 md:py-32">
+      <section className="relative overflow-hidden bg-light-pink py-24 md:py-32">
         <div className="pointer-events-none absolute -right-20 top-10 h-64 w-64 rounded-full border border-[#2D2420]/5" />
         <div className="pointer-events-none absolute -right-10 top-20 h-44 w-44 rounded-full border border-[#2D2420]/5" />
 
         <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
           <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-24">
-            {/* Left */}
             <div>
               <div className="flex items-center gap-4">
-                <p className="text-[15px] font-medium uppercase tracking-[0.35em] text-primary">
+                <p className="text-[15px] font-medium uppercase tracking-[0.35em] text-accent">
                   Our Standard
                 </p>
               </div>

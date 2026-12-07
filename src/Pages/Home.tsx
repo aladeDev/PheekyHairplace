@@ -2,15 +2,16 @@ import assets from "../assets/assets";
 import { PiStarFourBold } from "react-icons/pi";
 import { PiHairDryer } from "react-icons/pi";
 import { FiCheckCircle } from "react-icons/fi";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type UIEvent } from "react";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import { GiOppositeHearts } from "react-icons/gi";
 import { FiHeart } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { products } from "../data/products";
 import { useWishlist } from "../context/WishlistContext";
-import { FaStar } from "react-icons/fa";
 import { useTransformations } from "../data/services";
+import { FaQuoteLeft } from "react-icons/fa";
+
 
 type TransformationTileProps = {
   before: string;
@@ -188,12 +189,28 @@ const Home = () => {
         "“I was hesitant about investing in a bespoke piece online, but the lace melt is so utterly invisible my own dermatologist couldn't tell where it started. It has transformed my morning routine.”",
       name: "ALADE M.",
       location: "LAGOS, NIGERIA",
+      image: assets.woman,
     },
     {
       text:
         "“The raw hair quality is unlike anything from commercial boutiques. It behaves identically to my natural hair, responds beautifully to low heat, and smells like pure clean salon care.”",
       name: "VICTORIA K.",
       location: "OGUN, USA",
+      image: assets.woam,
+    },
+    {
+      text:
+        "“The team took time to understand the look I wanted, and the finished style feels comfortable, natural, and easy to wear.”",
+      name: "CLIENT 03",
+      location: "LAGOS, NIGERIA",
+      image: assets.woman,
+    },
+    {
+      text:
+        "“From booking to the final styling, the experience was smooth and personal. I love how confidently my new look makes me feel.”",
+      name: "CLIENT 04",
+      location: "OGUN, NIGERIA",
+      image: assets.woam,
     },
   ];
   const journalPosts = [
@@ -222,34 +239,53 @@ const Home = () => {
       image: assets.wig3,
     },
   ];
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const testimonialCarouselRef = useRef<HTMLDivElement>(null);
+
+  const handleTestimonialScroll = (event: UIEvent<HTMLDivElement>) => {
+    const carousel = event.currentTarget;
+    const carouselLeft = carousel.getBoundingClientRect().left;
+    let closestIndex = 0;
+    let closestDistance = Number.POSITIVE_INFINITY;
+
+    Array.from(carousel.children).forEach((card, index) => {
+      const distance = Math.abs(card.getBoundingClientRect().left - carouselLeft);
+      if (distance < closestDistance) {
+        closestIndex = index;
+        closestDistance = distance;
+      }
+    });
+
+    setActiveTestimonial(closestIndex);
+  };
+
+  const scrollToTestimonial = (index: number) => {
+    const carousel = testimonialCarouselRef.current;
+    const card = carousel?.children.item(index);
+    if (!carousel || !(card instanceof HTMLElement)) return;
+
+    const left =
+      card.getBoundingClientRect().left -
+      carousel.getBoundingClientRect().left +
+      carousel.scrollLeft;
+    carousel.scrollTo({ left, behavior: "smooth" });
+  };
+
   return (
     <>
-      <section className="relative min-h-[680px] overflow-hidden bg-[#FFF0F3]">
-        {/* Background Design */}
+      <section className="relative min-h-[500px] overflow-hidden bg-light-pink">
         <div className="absolute right-0 top-0 h-full w-[58%] rounded-l-[45%] bg-[#F5DDE3]" />
         <div className="absolute -right-20 top-20 h-[450px] w-[450px] rounded-full bg-primary/20 blur-3xl" />
-
-        {/* Model Image */}
-        <div className="absolute inset-y-0 right-0 hidden w-[58%] md:block">
+        <div className="absolute inset-y-0 right-0 hidden w-[58%] lg:block">
           <img
             src={assets.woman}
             alt="Pheeky Hair Place Model"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-center hidden lg:block"
           />
           <div className="absolute inset-0 bg-linear-to-r from-[#FFF0F3] via-[#FFF0F3]/40 to-transparent" />
         </div>
-
-        {/* Hero Content */}
-        <div className="relative z-10 mx-auto flex min-h-[680px] max-w-7xl items-center px-6 py-20 lg:px-10">
+        <div className="relative z-10 mx-auto flex min-h-[680px] max-w-7xl items-center px-6 py-30 lg:px-10">
           <div className="max-w-xl">
-            {/* Badge */}
-            <div className="mb-6 inline-flex items-center rounded-full bg-primary/25 px-5 py-2">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-accent sm:text-xs">
-                PHEEKY HAIR PLACE
-              </span>
-            </div>
-
-            {/* Heading */}
             <h1 className="font-serif text-5xl font-semibold leading-[1.05] tracking-tight text-dark sm:text-6xl lg:text-[76px]">
               Beautiful Hair.
               <br />
@@ -258,32 +294,24 @@ const Home = () => {
               </span>
             </h1>
 
-            {/* Description */}
-            <p className="mt-6 max-w-md text-sm italic leading-7 text-dark/75 sm:text-base">
+            <p className="mt-6 max-w-sm text-sm italic leading-7 text-dark/90 lg:text-base">
               At PHEEKY HAIR PLACE, we bring together premium human hair wigs
               and exceptional hairstyling to create effortlessly beautiful looks
               designed around you.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="mt-8 flex flex-wrap gap-4">
-              <button className="group inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white shadow-lg shadow-accent/20 transition-all duration-300 hover:-translate-y-1 hover:bg-hover">
+            <div className="mt-8 flex  gap-4 justify-center items-center lg:justify-start">
+              <button className="group inline-flex items-center cursor-pointer gap-3 rounded-md bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white shadow-lg shadow-accent/20 transition-all duration-300 hover:bg-hover">
                 Shop Wigs
-                <span className="transition-transform group-hover:translate-x-1">
-                  →
-                </span>
               </button>
 
-              <button className="inline-flex items-center gap-3 rounded-full border border-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-dark transition-all duration-300 hover:bg-accent hover:text-white">
+              <button className="inline-flex items-center gap-3 cursor-pointer  rounded-md border border-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-dark transition-all duration-300 hover:bg-accent hover:text-white">
                 Book a Session
-                <span>↗</span>
               </button>
             </div>
 
-            {/* Features */}
-            <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-7 border-t border-accent/20 pt-8 sm:grid-cols-3">
-              {/* Feature 1 */}
-              <div className="flex items-start gap-3">
+            <div className="mt-12 grid grid-cols-2 gap-3 border-t border-accent/20 pt-8 lg:grid-cols-3">
+              <div className="flex items-start gap-2">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary bg-primary/15 text-accent">
                   <PiStarFourBold size={19} />
                 </div>
@@ -292,13 +320,12 @@ const Home = () => {
                   <h3 className="text-[10px] font-bold uppercase tracking-wider text-dark sm:text-xs">
                     Premium Hair
                   </h3>
-                  <p className="mt-1 text-[10px] leading-5 text-dark/60">
+                  <p className="mt-1 text-[13px] lg:text-[11px] leading-5 text-dark/70">
                     Quality Human Hair Wigs
                   </p>
                 </div>
               </div>
 
-              {/* Feature 2 */}
               <div className="flex items-start gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary bg-primary/15 text-accent">
                   <PiHairDryer size={19} />
@@ -308,13 +335,12 @@ const Home = () => {
                   <h3 className="text-[10px] font-bold uppercase tracking-wider text-dark sm:text-xs">
                     Expert Styling
                   </h3>
-                  <p className="mt-1 text-[10px] leading-5 text-dark/60">
+                  <p className="mt-1 text-[13px] lg:text-[11px] leading-5 text-dark/70">
                     Looks Crafted Just For You
                   </p>
                 </div>
               </div>
 
-              {/* Feature 3 */}
               <div className="flex items-start gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary bg-primary/15 text-accent">
                   <GiOppositeHearts size={19} />
@@ -324,7 +350,7 @@ const Home = () => {
                   <h3 className="text-[10px] font-bold uppercase tracking-wider text-dark sm:text-xs">
                     Personal Care
                   </h3>
-                  <p className="mt-1 text-[10px] leading-5 text-dark/60">
+                  <p className="mt-1 text-[13px] lg:text-[11px] leading-5 text-dark/70">
                     A Luxury Experience For You
                   </p>
                 </div>
@@ -333,24 +359,24 @@ const Home = () => {
           </div>
         </div>
 
-        {/* Mobile Image */}
-        <div className="relative mt-4 h-[380px] w-full md:hidden">
+        <div className="relative  w-full md:hidden">
           <img
             src={assets.woman}
             alt="Pheeky Hair Place Model"
-            className="h-full w-full object-cover object-top"
+            className="h-full w-full object-cover hidden object-top"
           />
         </div>
       </section>
 
-      <section className="bg-white px-6 py-16 md:px-8 md:py-20 lg:px-12 lg:py-24">
+      <section className="bg-secondary px-6 py-16 md:px-8 md:py-20 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-360">
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div>
-              <h2 className="mt-2 font-serif text-3xl leading-none md:text-4xl lg:text-5xl  italic font-light text-primary">
+              <h2 className="mt-2 font-serif text-2xl text-center  leading-none md:text-4xl lg:text-5xl  italic font-light text-accent">
                 LUXURY HAIR COLLECTION
               </h2>
-              <p className="mt-3 max-w-md text-sm text-dark">
+
+              <p className="mt-3 max-w-md text-center lg:text-start text-sm text-dark">
                 Discover our latest wigs and signature styles, carefully
                 selected to elevate your look and make every moment feel
                 effortlessly beautiful
@@ -366,17 +392,17 @@ const Home = () => {
             </button>
           </div>
 
-          <div className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-3 scroll-smooth scrollbar-none md:mt-12 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible">
+          <div className="mt-10 flex gap-5 overflow-x-auto overscroll-x-contain pb-3 scroll-smooth scrollbar-none md:mt-12 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible">
             {wigs.map((wig) => (
               <div
                 key={wig.id}
-                className="shop-card group relative min-w-[82%] snap-start sm:min-w-[54%] md:min-w-[40%] lg:min-w-0"
+                className="shop-card group relative min-w-[82%]  md:min-w-[40%] lg:min-w-0"
               >
-                <div className="relative overflow-hidden bg-secondary">
+                <div className="relative overflow-hidden">
                   <img
                     src={wig.image}
                     alt={wig.name}
-                    className="h-90 w-full object-cover transition duration-700 rounded  group-hover:scale-105 lg:h-100"
+                    className="h-90 w-full object-cover  rounded lg:h-100"
                   />
                   <button
                     type="button"
@@ -416,23 +442,22 @@ const Home = () => {
 
       <section className="bg-light-pink px-6 py-20 md:px-10 lg:px-12 lg:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-24">
-          {/* Left Content */}
           <div>
-            <div className="mb-6 flex items-center gap-4">
-              <span className="text-xl italic  font-medium uppercase tracking-[0.3em] text-primary">
+            <div className="mb-6 text-center lg:text-start">
+              <span className=" lg:text-2xl text-[18px]  text-center italic font-medium uppercase tracking-[0.3em] text-accent">
                 The Pheeky Experience
               </span>
             </div>
 
-            <h2 className="max-w-xl italic text-4xl leading-[1.1] text-dark sm:text-5xl lg:text-6xl">
+            <h2 className="max-w-xl italic text-4xl leading-[1.1] text-dark lg:text-6xl lg:block hidden">
               Your Hair.
               <br />
-              <span className="italic font-light text-primary">
+              <span className="italic font-light text-accent">
                 Your Transformation.
               </span>
             </h2>
 
-            <p className="mt-4 max-w-lg text-sm leading-6 text-dark md:text-base">
+            <p className="mt-4 max-w-lg text-sm text-center lg:text-start leading-6 text-dark md:text-base">
               Experience personalized hair care and styling designed to bring
               out your beauty, confidence, and signature style.
             </p>
@@ -461,7 +486,6 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Image */}
           <div className="relative lg:pl-8">
             <div className="relative overflow-hidden rounded-xs">
               <img
@@ -472,43 +496,25 @@ const Home = () => {
 
               <div className="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent" />
             </div>
-
-            <div className="absolute -bottom-8 left-6 flex h-32 w-32 flex-col items-center justify-center  bg-dark/80 rounded-bl-xl rounded-tr-xl border-2 border-light shadow-2xl md:left-0 md:h-40 md:w-40">
-              <span className="font-serif text-4xl text-primary md:text-5xl">
-                15
-              </span>
-
-              <span className="mt-1 text-[10px] uppercase tracking-[0.3em] text-light">
-                Years
-              </span>
-
-              <span className="mt-1 text-[9px] uppercase tracking-[0.2em] text-light">
-                Of Excellence
-              </span>
-            </div>
-
-            {/* Decorative Element */}
-            {/* <div className="absolute -right-3 -top-3 h-20 w-20 border border-[#C9A227]/40 md:-right-5 md:-top-5 md:h-28 md:w-28" /> */}
           </div>
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 md:px-10 lg:px-12">
+      <section className="bg-secondary px-6 py-20 md:px-10 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="text-center">
-            <h2 className="font-serif italic text-4xl leading-none text-dark md:text-5xl lg:text-6xl">
+            <h2 className="font-serif italic text-3xl leading-none text-accent md:text-5xl lg:text-6xl">
               BEAUTY IN THE DETAILS
             </h2>
 
-            <p className="mx-auto mt-3 max-w-xl text-xs leading-5 text-dark md:text-sm">
+            <p className="mx-auto mt-3 max-w-xl text-[15px] leading-5 text-dark lg:text-[16px]">
               The four hallmarks that make every Pheeky Hair Place experience
               beautifully different.
             </p>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {/* Card 1 */}
-            <div className="shop-card">
+            <div className="shop-card ">
               <span className="text-[15px] text-primary">I</span>
 
               <h3 className="mt-5 font-serif italic text-[24px] uppercase text-black">
@@ -521,7 +527,6 @@ const Home = () => {
               </p>
             </div>
 
-            {/* Card 2 */}
             <div className="shop-card">
               <span className="text-[15px] text-primary">II</span>
 
@@ -535,7 +540,6 @@ const Home = () => {
               </p>
             </div>
 
-            {/* Card 3 */}
             <div className="shop-card">
               <span className="text-[15px] text-primary">III</span>
 
@@ -569,18 +573,18 @@ const Home = () => {
       <section className="bg-light-pink py-20 px-6 lg:px-12 md:px-8 ">
         <div className="mx-auto">
           <div className="text-center mb-14">
-            <p className="uppercase tracking-[5px] text-primary lg:text-4xl text-2xl italic font-semibold">
+            <p className="uppercase tracking-[5px] text-accent lg:text-4xl text-2xl italic font-semibold">
               Transformations
             </p>
           </div>
 
-          <div className="hidden auto-rows-65 grid-cols-3 gap-4 lg:grid">
+          <div className="hidden auto-rows-55 grid-cols-2 gap-4 lg:grid">
             {gallery.map((item, index) => (
               <TransformationTile
                 key={item.id}
                 before={item.image}
                 after={item.after}
-                className={index % 4 === 0 ? "row-span-2" : ""}
+                className={index % 5 === 0 ? "row-span-2" : ""}
               />
             ))}
           </div>
@@ -611,11 +615,11 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="bg-light-pink px-6 py-16 md:px-10 lg:px-12 lg:py-20">
+      <section className="bg-secondary px-6 py-16 md:px-10 lg:px-12 lg:py-20">
         <div className="mx-auto max-w-350">
-          <div className="mb-10 flex items-end justify-between md:mb-14">
+          <div className="mb-10 flex  lg:items-end justify-between md:mb-14">
             <div>
-              <h2 className="font-serif italic text-center text-4xl font-normal uppercase tracking-[-0.03em] text-primary md:text-5xl lg:text-[52px]">
+              <h2 className="font-serif italic text-center text-3xl font-normal uppercase tracking-[-0.03em] text-accent  md:text-5xl lg:text-[52px]">
                 From the Journal
               </h2>
             </div>
@@ -630,12 +634,15 @@ const Home = () => {
 
           <div className="grid gap-8 md:grid-cols-3 md:gap-5 lg:gap-6">
             {journalPosts.map((post, index) => (
-              <article key={index} className="shop-card group cursor-pointer">
+              <article
+                key={index}
+                className="bg-white p-2 rounded group cursor-pointer"
+              >
                 <div className="mb-3 aspect-[1.65/1] overflow-hidden bg-secondary">
                   <img
                     src={post.image}
                     alt={post.title}
-                    className="h-100 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 </div>
 
@@ -670,33 +677,72 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="bg-white px-5 py-12 md:px-8 lg:px-12">
-        <div className="grid gap-5 md:grid-cols-2">
-          {testimonials.map((testimonial, index) => (
-            <article
-              key={index}
-              className="shop-card"
-            >
-              <div className="mb-2.5 flex gap-0.5 text-[10px] text-primary">
-                {[...Array(5)].map((_, i) => (
-                  <FaStar key={i} />
-                ))}
-              </div>
+     
+      <section className="bg-light-pink px-4 py-12 sm:px-6 sm:py-14 md:px-8 md:py-16 lg:px-12">
+  <div className="mx-auto max-w-7xl">
 
-              <p className="max-w-142.5 font-serif i text-[14px] italic leading-normal text-dark md:text-[15px]">
-                {testimonial.text}
+
+
+    <div
+      ref={testimonialCarouselRef}
+      onScroll={handleTestimonialScroll}
+      className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-5 sm:gap-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      {testimonials.map((testimonial, index) => (
+        <article
+          key={index}
+          className="relative min-h-[230px] w-full min-w-full shrink-0 snap-start rounded-2xl bg-[#f8f7fc] p-5 pb-20 shadow-sm sm:min-h-[240px] sm:p-6 sm:pb-20 md:w-[calc(50%-10px)] md:min-w-[calc(50%-10px)] lg:min-h-[250px] lg:p-7 lg:pb-20"
+        >
+          <span className="mb-3 block font-serif text-4xl leading-none text-gray-200 sm:text-5xl">
+            <FaQuoteLeft />
+          </span>
+
+          <p className="break-words font-sans text-sm leading-relaxed text-black lg:text-sm md:text-[14px]">
+            {testimonial.text}
+          </p>
+
+      
+          <div className="absolute bottom-0 left-0 flex max-w-[90%] items-center gap-2 rounded-tr-2xl bg-[#e9e9ed] py-2 pr-4 sm:gap-3 sm:pr-6">
+            <img
+              src={testimonial.image}
+              alt={testimonial.name}
+              className="h-10 w-10 shrink-0 rounded-full border-2 border-white object-cover sm:h-11 sm:w-11"
+            />
+
+            <div className="min-w-0">
+              <h3 className="truncate text-xs font-bold text-dark sm:text-sm">
+                {testimonial.name}
+              </h3>
+              <p className="truncate text-[15px] text-gray-500 sm:text-xs">
+                {testimonial.location}
               </p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
 
-              {/* Customer */}
-              <div className="mt-3">
-                <p className="font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-dark">
-                  {testimonial.name} — {testimonial.location}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
+
+    <div className="mt-6 flex justify-center gap-2 sm:mt-8">
+      {testimonials.map((testimonial, index) => (
+        <button
+          key={testimonial.name}
+          type="button"
+          onClick={() => scrollToTestimonial(index)}
+          aria-label={`Go to testimonial ${index + 1}`}
+          aria-pressed={activeTestimonial === index}
+          className={`h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${
+            activeTestimonial === index
+              ? "bg-deep-rose"
+              : "bg-gray-400/50 hover:bg-gray-500"
+          }`}
+        />
+      ))}
+    </div>
+
+  </div>
       </section>
+
     </>
   );
 };

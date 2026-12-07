@@ -90,25 +90,21 @@ const About = () => {
       >
         <a
           href="/our-work"
-          className="inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-hover"
+          className="inline-flex items-center gap-3 rounded-md bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-hover"
         >
-          View Our Work <span aria-hidden="true">→</span>
+          View Our Work
         </a>
       </PageHero>
 
       <section className="bg-secondary py-14 md:py-20">
         <div className=" mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-            <div className="shop-card lg:col-span-3 flex min-h-[260px] flex-col justify-center shadow">
-              <div className="mb-5 text-primary text-xl">
-                <BsStars />
-              </div>
-
+            <div className=" bg-black  lg:col-span-3 flex min-h-[260px] rounded-md p-6 flex-col justify-center shadow">
               <h2 className="text-2xl md:text-[25px] text-primary mb-4">
                 Our Mission
               </h2>
 
-              <p className="max-w-xl text-[11px] md:text-xs leading-6 text-dark">
+              <p className="max-w-xl  text-[11px] md:text-xs leading-6 text-white">
                 To redefine the standard of luxury hair care by providing an
                 unparalleled sensory experience rooted in craftsmanship,
                 sustainability, and the relentless pursuit of aesthetic
@@ -116,7 +112,7 @@ const About = () => {
               </p>
             </div>
 
-            <div className="shop-card lg:col-span-2 h-[260px] overflow-hidden">
+            <div className="rounded-md lg:col-span-2 h-[260px] overflow-hidden">
               <img
                 src={assets.woman}
                 alt="Luxury hair"
@@ -126,7 +122,7 @@ const About = () => {
           </div>
 
           <div className="flex flex-col-reverse lg:grid lg:grid-cols-5 gap-4 mt-4">
-            <div className="shop-card lg:col-span-2 h-[225px] overflow-hidden md:h-[260px]">
+            <div className="rounded-md lg:col-span-2 h-[225px] overflow-hidden md:h-[260px]">
               <img
                 src={assets.woman}
                 alt="Luxury hair care products"
@@ -134,7 +130,7 @@ const About = () => {
               />
             </div>
 
-            <div className="shop-card lg:col-span-3 flex min-h-[225px] flex-col justify-center md:min-h-[260px]">
+            <div className=" bg-white rounded-md lg:col-span-3 p-6 flex min-h-[225px] flex-col justify-center md:min-h-[260px]">
               <h2 className="text-2xl md:text-[25px] text-primary mb-3">
                 Our Vision
               </h2>
@@ -156,7 +152,7 @@ const About = () => {
         </div>
       </section>
 
-      <section className="bg-light px-6 py-16 md:px-12 lg:px-16">
+      <section className="bg-light-pink px-6 py-16 md:px-12 lg:px-16">
         <div className="mx-auto ">
           <div className="mb-10 flex flex-col items-center justify-center gap-4">
             <h2 className="font-serif italic text-3xl font-medium tracking-tight text-primary lg:text-5xl">
@@ -212,7 +208,7 @@ const About = () => {
             <div className="relative">
               <div className="absolute -left-4 -top-4 w-full h-full border border-primary rounded-xl" />
 
-              <div className="shop-card relative overflow-hidden rounded-xl">
+              <div className=" relative overflow-hidden rounded-xl">
                 <img
                   src={assets.wig1}
                   alt="Founder"
@@ -260,7 +256,7 @@ const About = () => {
           </div>
 
           <div className="mt-32 text-center">
-            <span className="uppercase tracking-[0.35em] text-xl text-primary">
+            <span className="uppercase tracking-[0.35em] text-xl text-accent font-bold">
               Journey
             </span>
 
@@ -310,7 +306,7 @@ const About = () => {
         </div>
       </section>
 
-      <section className="bg-white py-16 md:py-20 lg:py-24">
+      <section className="bg-light-pink py-16 md:py-20 lg:py-24">
         <div className="px-6 md:px-8 lg:px-10">
           <div>
             <div className="flex justify-center items-center flex-col text-center ">

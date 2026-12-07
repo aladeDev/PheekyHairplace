@@ -54,14 +54,13 @@ const Services = () => {
         <button
           type="button"
           onClick={() => openBooking("Hair Styling")}
-          className="group inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-hover"
+          className="group inline-flex items-center gap-3 rounded-md bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-hover"
         >
           Book an appointment
-          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
         </button>
       </PageHero>
 
-      <section className="bg-light-pink py-24">
+      <section className="bg-secondary py-24">
         <div className="lg:px-10 px-6">
           <div className="">
             <h3 className="text-3xl italic">Hair Installation</h3>
@@ -128,10 +127,10 @@ const Services = () => {
         </div>
       </section>
 
-      <section className="bg-white py-24">
+      <section className="bg-light-pink py-24">
         <div className="lg:px-10 px-6">
           <div className="flex items-center justify-between mb-10">
-            <h2 className="text-3xl italic">Wig Customization</h2>
+            <h2 className="text-4xl italic text-accent">Wig Customization</h2>
           </div>
 
           <div className="shop-card grid overflow-hidden shadow-sm lg:grid-cols-2">
@@ -189,10 +188,10 @@ const Services = () => {
       <section className="bg-secondary px-6 py-20 md:px-8 lg:px-10">
         <div>
           <div className="mx-auto mb-14 max-w-2xl text-center">
-            <span className="text-xs font-medium uppercase tracking-[0.35em] text-accent">
+            <span className="text-2xl font-medium uppercase tracking-[0.35em] text-accent">
               Our Services
             </span>
-            primary
+
             <h2 className="mt-3 text-4xl leading-tight text-dark md:text-5xl lg:text-6xl">
               Nails & Beauty
             </h2>
@@ -204,10 +203,7 @@ const Services = () => {
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {nailServices.map((service) => (
-              <div
-                key={service.id}
-                className="shop-card group overflow-hidden"
-              >
+              <div key={service.id} className="shop-card group overflow-hidden">
                 <div className="relative h-50 overflow-hidden">
                   <img
                     src={service.image}
@@ -241,7 +237,7 @@ const Services = () => {
         </div>
       </section>
 
-      <section className="bg-light py-24">
+      <section className="bg-light-pink py-24">
         <div className="lg:px-10 px-6">
           <div className="flex items-center justify-between mb-12">
             <h2 className="text-3xl italic">Bridal Styling</h2>
@@ -298,7 +294,7 @@ const Services = () => {
             </div>
 
             <div className="grid grid-cols-2 gap-4 h-[650px]">
-              <div className="shop-card row-span-2 overflow-hidden">
+              <div className="rounded-md row-span-2 overflow-hidden">
                 <img
                   src={assets.wig1}
                   alt=""
@@ -306,7 +302,7 @@ const Services = () => {
                 />
               </div>
 
-              <div className="shop-card overflow-hidden">
+              <div className="rounded-md overflow-hidden">
                 <img
                   src={assets.wig2}
                   alt=""
@@ -314,7 +310,7 @@ const Services = () => {
                 />
               </div>
 
-              <div className="shop-card overflow-hidden">
+              <div className="rounded-md overflow-hidden">
                 <img
                   src={assets.wig3}
                   alt=""
@@ -322,7 +318,7 @@ const Services = () => {
                 />
               </div>
 
-              <div className="shop-card col-span-2 h-[220px] overflow-hidden">
+              <div className="rounded-md col-span-2 h-[220px] overflow-hidden">
                 <img
                   src={assets.woam}
                   alt=""

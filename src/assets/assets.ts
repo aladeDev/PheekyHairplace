@@ -9,6 +9,8 @@ import nails2 from "./nails2.jpg";
 import nails3 from "./nails3.jpg";
 import Pedicure from "./Pedicure.jpg"
 import Manicure from "./Manicure.jpg";
+import pheeekylogo from "./pheekylogo.png"
+import HairPlace from "./HairPlace.png"
 
 const assets = {
   Logo,
@@ -22,6 +24,8 @@ const assets = {
   nails3,
   Pedicure,
   Manicure,
+  pheeekylogo,
+  HairPlace,
 };
 
 export default assets; 

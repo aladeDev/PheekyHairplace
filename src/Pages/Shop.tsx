@@ -136,41 +136,43 @@ const Shop = () => {
       </PageHero>
 
       <main className="min-h-screen bg-light-pink text-dark">
-      <section className="mx-auto max-w-7xl px-6 pb-20 md:px-10 lg:px-14">
-        <div className="min-w-0">
-          <ShopToolbar
-            count={filteredProducts.length}
-            sort={sort}
-            setSort={(value) => {
-              setSort(value);
-              setPage(1);
-            }}
-            openFilters={() => setMobileFilters(true)}
-          />
+        <section className="mx-auto max-w-7xl px-6 pb-20 md:px-10 lg:px-14">
+          <div className="min-w-0">
+            <ShopToolbar
+              count={filteredProducts.length}
+              sort={sort}
+              setSort={(value) => {
+                setSort(value);
+                setPage(1);
+              }}
+              openFilters={() => setMobileFilters(true)}
+            />
 
-          {currentProducts.length > 0 ? (
-            <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {currentProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          ) : (
-            <EmptyState resetFilters={resetFilters} />
-          )}
+            {currentProducts.length > 0 ? (
+              <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                {currentProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            ) : (
+              <EmptyState resetFilters={resetFilters} />
+            )}
 
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <div className="mt-16 flex items-center justify-center gap-2">
-              <button
-                disabled={page === 1}
-                onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-                className="h-6 px-2 text-xs disabled:opacity-30"
-              >
-                <IoIosArrowBack />
-              </button>
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className="mt-16 flex items-center justify-center gap-2">
+                <button
+                  disabled={page === 1}
+                  onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+                  className="h-6 px-2 text-xs disabled:opacity-30"
+                >
+                  <IoIosArrowBack />
+                </button>
 
-              {Array.from({ length: totalPages }, (_, index) => index + 1).map(
-                (number) => (
+                {Array.from(
+                  { length: totalPages },
+                  (_, index) => index + 1,
+                ).map((number) => (
                   <button
                     key={number}
                     onClick={() => setPage(number)}
@@ -182,38 +184,37 @@ const Shop = () => {
                   >
                     {number}
                   </button>
-                ),
-              )}
+                ))}
 
-              <button
-                disabled={page === totalPages}
-                onClick={() =>
-                  setPage((prev) => Math.min(prev + 1, totalPages))
-                }
-                className="h-6 px-2 text-xs disabled:opacity-30"
-              >
-                <IoIosArrowForward />
-              </button>
-            </div>
-          )}
-        </div>
-      </section>
+                <button
+                  disabled={page === totalPages}
+                  onClick={() =>
+                    setPage((prev) => Math.min(prev + 1, totalPages))
+                  }
+                  className="h-6 px-2 text-xs disabled:opacity-30"
+                >
+                  <IoIosArrowForward />
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
 
-      {/* Mobile Filters */}
-      {mobileFilters && (
-        <MobileFilterPanel
-          category={category}
-          setCategory={setCategory}
-          length={length}
-          setLength={setLength}
-          color={color}
-          setColor={setColor}
-          price={price}
-          setPrice={setPrice}
-          resetFilters={resetFilters}
-          close={() => setMobileFilters(false)}
-        />
-      )}
+        {/* Mobile Filters */}
+        {mobileFilters && (
+          <MobileFilterPanel
+            category={category}
+            setCategory={setCategory}
+            length={length}
+            setLength={setLength}
+            color={color}
+            setColor={setColor}
+            price={price}
+            setPrice={setPrice}
+            resetFilters={resetFilters}
+            close={() => setMobileFilters(false)}
+          />
+        )}
       </main>
     </>
   );
@@ -226,14 +227,9 @@ const EmptyState = ({ resetFilters }: { resetFilters: () => void }) => {
     <div className="flex min-h-87.5 flex-col items-center justify-center text-center">
       <p className="text-3xl">Nothing found</p>
 
-      <p className="mt-3 max-w-sm text-xs leading-6 text-secondary">
-        We couldn't find any pieces matching your current filters. Try adjusting
-        your search or filters.
-      </p>
-
       <button
         onClick={resetFilters}
-        className="mt-6 border border-dark px-6 py-3 text-[10px] uppercase tracking-[0.2em] transition hover:bg-dark hover:text-white"
+        className="mt-6 border border-deep-rose rounded-md px-6 py-3 text-[10px] uppercase tracking-[0.2em] transition hover:bg-primary hover:text-white"
       >
         Clear Filters
       </button>

@@ -2,21 +2,21 @@ import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { FiMenu, FiX, FiShoppingBag } from "react-icons/fi";
 import assets from "../assets/assets";
-import { FaRegUser } from "react-icons/fa";
-import { FaRegHeart } from "react-icons/fa";
+import { FaRegUser, FaRegHeart } from "react-icons/fa";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
 
 const Navbar = () => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 0);
+  const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 20);
+
   const { cart } = useCart();
   const { wishlist } = useWishlist();
   const wishlistCount = wishlist.length;
 
   useEffect(() => {
-    const updateScrollState = () => setIsScrolled(window.scrollY > 0);
+    const updateScrollState = () => setIsScrolled(window.scrollY > 20);
 
     window.addEventListener("scroll", updateScrollState, { passive: true });
     return () => window.removeEventListener("scroll", updateScrollState);
@@ -38,33 +38,34 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed inset-x-0 top-0 z-50 h-[70px] border-b backdrop-blur transition-colors duration-300 ${
-        isScrolled
-          ? "border-gray-200 bg-white shadow-sm"
-          : "border-transparent bg-transparent shadow-none"
-      }`}
+      className={`fixed z-50 transition-all duration-500 ease-in-out
+        ${
+          isScrolled
+            ? "top-3 left-3 right-3 rounded-2xl border border-gray-100 bg-white/95 shadow-lg backdrop-blur-xl lg:left-10 lg:right-10"
+            : "top-0 left-0 right-0 rounded-none border border-transparent bg-transparent shadow-none"
+        }
+      `}
     >
-      <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[70px] w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <img
-          src={assets.Logo}
-          alt="Logo"
-          className="w-16 shrink-0 object-contain sm:w-20"
+          src={assets.pheeekylogo}
+          alt="Pheeky Hair Place Logo"
+          className="w-30 shrink-0 object-contain"
         />
 
         <ul
           className={`flex lg:flex-row flex-col items-center gap-8 text-[15px]
-          lg:static absolute left-0 top-[70px] w-full lg:w-auto
-          bg-white lg:bg-transparent
-          h-[calc(100vh-70px)] lg:h-auto
-          p-8 lg:p-0
-           transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]
-            will-change-transform
-          origin-top   
-          ${
-            open
-              ? "pointer-events-auto translate-y-0 opacity-100"
-              : "pointer-events-none -translate-y-[120%] opacity-0 lg:pointer-events-auto lg:translate-y-0 lg:opacity-100"
-          }`}
+            lg:static absolute left-0 top-[70px] w-full lg:w-auto
+            bg-white lg:bg-transparent
+            h-[calc(100vh-70px)] lg:h-auto
+            p-8 lg:p-0
+            transition-all duration-500 ease-in-out
+            will-change-transform origin-top
+            ${
+              open
+                ? "pointer-events-auto translate-y-0 opacity-100"
+                : "pointer-events-none -translate-y-[120%] opacity-0 lg:pointer-events-auto lg:translate-y-0 lg:opacity-100"
+            }`}
         >
           {navLinks.map((link) => (
             <NavLink
@@ -82,8 +83,7 @@ const Navbar = () => {
               {link.name}
             </NavLink>
           ))}
-
-          <div className="flex lg:hidden items-center gap-8 pt-8 border-t border-gray-200 w-full justify-center ">
+          <div className="flex lg:hidden items-center gap-8 pt-8 border-t border-gray-200 w-full justify-center">
             <button
               className="text-2xl"
               onClick={() => {
@@ -103,7 +103,7 @@ const Navbar = () => {
             >
               <FiShoppingBag />
               {cart.length > 0 && (
-                <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-white">
+                <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full  text-[10px] font-semibold text-white">
                   {cart.length}
                 </span>
               )}
@@ -126,7 +126,7 @@ const Navbar = () => {
           </div>
         </ul>
 
-        <div className="hidden lg:flex items-center gap-5  lg:px-4">
+        <div className="hidden lg:flex items-center gap-5 lg:px-4">
           <button
             className="text-xl hover:text-primary transition"
             onClick={() => navigate("/login")}
@@ -168,7 +168,7 @@ const Navbar = () => {
         >
           <FiMenu
             aria-hidden="true"
-            className={`absolute transition-all duration-300 ease-out ${
+            className={`absolute transition-all duration-300 ${
               open
                 ? "rotate-90 scale-0 opacity-0"
                 : "rotate-0 scale-100 opacity-100"
@@ -176,7 +176,7 @@ const Navbar = () => {
           />
           <FiX
             aria-hidden="true"
-            className={`absolute transition-all duration-300 ease-out ${
+            className={`absolute transition-all duration-300 ${
               open
                 ? "rotate-0 scale-100 opacity-100"
                 : "-rotate-90 scale-0 opacity-0"

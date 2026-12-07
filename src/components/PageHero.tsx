@@ -11,7 +11,6 @@ interface PageHeroProps {
 }
 
 const PageHero = ({
-  eyebrow,
   title,
   highlight,
   description,
@@ -19,7 +18,7 @@ const PageHero = ({
   imageAlt,
   children,
 }: PageHeroProps) => (
-  <section className="relative min-h-[680px] overflow-hidden bg-light-pink pt-[70px]">
+  <section className="relative min-h-[180px] overflow-hidden bg-light-pink pt-[70px]">
     <div className="absolute right-0 top-0 h-full w-[58%] rounded-l-[45%] bg-secondary" />
     <div className="absolute -right-20 top-20 h-[450px] w-[450px] rounded-full bg-primary/20 blur-3xl" />
 
@@ -34,11 +33,7 @@ const PageHero = ({
 
     <div className="relative z-10 mx-auto flex min-h-[610px] max-w-7xl items-center px-6 py-20 lg:px-10">
       <div className="max-w-xl">
-        <div className="mb-6 inline-flex items-center rounded-full bg-primary/25 px-5 py-2">
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-accent sm:text-xs">
-            {eyebrow}
-          </span>
-        </div>
+       
 
         <h1 className="font-serif text-5xl font-semibold leading-[1.05] tracking-tight text-dark sm:text-6xl lg:text-[76px]">
           {title}
@@ -46,7 +41,7 @@ const PageHero = ({
           <span className="font-normal italic text-accent">{highlight}</span>
         </h1>
 
-        <p className="mt-6 max-w-md text-sm leading-7 text-dark/75 sm:text-base">
+        <p className="mt-6 max-w-md text-[16px] leading-7 text-black sm:text-base">
           {description}
         </p>
 
@@ -58,7 +53,7 @@ const PageHero = ({
       </div>
     </div>
 
-    <div className="relative mt-4 h-[380px] w-full md:hidden">
+    <div className="relative mt-4 h-[380px] w-full hidden md:hidden">
       <img
         src={image}
         alt={imageAlt}
