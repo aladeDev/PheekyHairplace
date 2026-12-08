@@ -57,7 +57,7 @@ const ShopFilters = ({
           <button
             key={item}
             onClick={() => setCategory(category === item ? "" : item)}
-            className="group flex w-full items-center gap-3 text-left"
+            className="group flex w-full items-center gap-3 text-left btn"
           >
             <span
               className={`flex h-3.5 w-3.5 items-center justify-center border ${
@@ -81,7 +81,7 @@ const ShopFilters = ({
             <button
               key={item}
               onClick={() => setLength(length === item ? "" : item)}
-              className={`h-8 border text-[10px] transition ${
+              className={`btn h-8 border text-[10px] transition ${
                 length === item
                   ? "border-light bg-primary text-white"
                   : "border-gray text-dark hover:border-light"
@@ -127,7 +127,7 @@ const ShopFilters = ({
               key={item.value}
               onClick={() => setColor(color === item.value ? "" : item.value)}
               title={item.name}
-              className={`relative flex h-7 w-7 items-center justify-center rounded-full border ${
+              className={`btn relative flex h-7 w-7 items-center justify-center rounded-full border ${
                 color === item.value ? "border-primary" : "border-transparent"
               }`}
             >
@@ -139,7 +139,7 @@ const ShopFilters = ({
 
       <button
         onClick={resetFilters}
-        className="mt-10 text-[10px] uppercase tracking-[0.2em] text-dark underline underline-offset-4 hover:text-[#2D2420]"
+        className="mt-10 text-[10px] uppercase tracking-[0.2em] text-dark underline underline-offset-4 hover:text-[#2D2420] btn"
       >
         Reset Filters
       </button>

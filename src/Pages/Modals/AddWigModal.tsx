@@ -84,7 +84,7 @@ const AddWigModal: React.FC<AddWigModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close add wig modal"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#89857b] transition hover:bg-[#f3f0e9] hover:text-[#302b20]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#89857b] transition hover:bg-[#f3f0e9] hover:text-[#302b20] btn"
           >
             <FiX size={19} />
           </button>
@@ -234,13 +234,13 @@ const AddWigModal: React.FC<AddWigModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-[#e5e0d5] px-4 py-2.5 text-sm font-semibold text-[#6c675d] transition hover:bg-[#f7f5ef]"
+              className="rounded-lg border border-[#e5e0d5] px-4 py-2.5 text-sm font-semibold text-[#6c675d] transition hover:bg-[#f7f5ef] btn"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white transition  focus-visible:outline-2 focus-visible:outline-offset-2 "
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white transition  focus-visible:outline-2 focus-visible:outline-offset-2  btn"
             >
               <FiPlus size={16} />
               Add Wig

@@ -22,7 +22,7 @@ const ShopToolbar = ({
       <div className="flex items-center gap-4">
         <button
           onClick={openFilters}
-          className="flex items-center gap-2 rounded-full border border-[#D8C9BD] px-4 py-2 text-[10px] uppercase tracking-[0.15em] text-dark transition hover:border-primary hover:bg-primary hover:text-white"
+          className="flex items-center gap-2 rounded-full border border-[#D8C9BD] px-4 py-2 text-[10px] uppercase tracking-[0.15em] text-dark transition hover:border-primary hover:bg-primary hover:text-white btn"
         >
           <FiSliders size={13} />
           Filters

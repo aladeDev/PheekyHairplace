@@ -90,7 +90,7 @@ const Cart = () => {
                         {/* Remove */}
                         <button
                           onClick={() => removeFromCart(item.id)}
-                          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/30 text-dark/60 transition hover:bg-primary hover:text-light"
+                          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/30 text-dark/60 transition hover:bg-primary hover:text-light btn"
                           aria-label={`Remove ${item.name}`}
                         >
                           <FiTrash2 size={16} />
@@ -142,7 +142,7 @@ const Cart = () => {
 
               <button
                 onClick={clearCart}
-                className="mt-10 w-full justify-center inline-flex items-center gap-3 bg-primary hover:bg-secondary transition-all duration-300 text-white px-8 py-3 rounded-md font-medium shadow-lg"
+                className="mt-10 w-full justify-center inline-flex items-center gap-3 bg-primary hover:bg-secondary transition-all duration-300 text-white px-8 py-3 rounded-md font-medium shadow-lg btn"
               >
                 Proceed
               </button>

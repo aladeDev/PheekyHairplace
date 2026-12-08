@@ -207,7 +207,7 @@ const AppointmentModal: React.FC<AppointmentModalProps> = ({
                 appointment.status === "Rejected"
               }
               onClick={() => onUpdateStatus(appointment, "Confirmed")}
-              className="flex items-center justify-center gap-2 rounded-lg bg-[#765719] px-3 py-3 text-xs font-semibold text-white transition hover:bg-[#5f4614] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex items-center justify-center gap-2 rounded-lg bg-[#765719] px-3 py-3 text-xs font-semibold text-white transition hover:bg-[#5f4614] disabled:cursor-not-allowed disabled:opacity-40 btn"
             >
               <FiCheckCircle size={15} />
               Accept Booking
@@ -220,7 +220,7 @@ const AppointmentModal: React.FC<AppointmentModalProps> = ({
                 appointment.status === "Rejected"
               }
               onClick={() => onUpdateStatus(appointment, "Rejected")}
-              className="flex items-center justify-center gap-2 rounded-lg bg-rose-100 px-3 py-3 text-xs font-semibold text-rose-700 transition hover:bg-rose-200 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex items-center justify-center gap-2 rounded-lg bg-rose-100 px-3 py-3 text-xs font-semibold text-rose-700 transition hover:bg-rose-200 disabled:cursor-not-allowed disabled:opacity-40 btn"
             >
               <FiXCircle size={15} />
               Reject Booking
@@ -229,7 +229,7 @@ const AppointmentModal: React.FC<AppointmentModalProps> = ({
             <button
               disabled={appointment.status !== "Confirmed"}
               onClick={() => onUpdateStatus(appointment, "Pending")}
-              className="flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-3 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-3 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 btn"
             >
               <FiRefreshCw size={14} />
               Reschedule
@@ -238,7 +238,7 @@ const AppointmentModal: React.FC<AppointmentModalProps> = ({
             <button
               disabled={appointment.status !== "Confirmed"}
               onClick={() => onUpdateStatus(appointment, "Completed")}
-              className="flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-3 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-3 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 btn"
             >
               <FiCheckCircle size={14} />
               Mark Completed
@@ -253,7 +253,7 @@ const AppointmentModal: React.FC<AppointmentModalProps> = ({
         </p>
         <button
           onClick={onClose}
-          className="rounded-lg border border-gray-200 px-4 py-2 text-xs font-semibold text-gray-700 transition hover:bg-gray-50"
+          className="rounded-lg border border-gray-200 px-4 py-2 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 btn"
         >
           Close
         </button>

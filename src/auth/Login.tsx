@@ -80,7 +80,7 @@ const Login = () => {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-dark transition hover:text-black"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-dark transition hover:text-black btn"
                   >
                     {showPassword ? (
                       <FiEyeOff size={15} />
@@ -103,7 +103,7 @@ const Login = () => {
 
                 <button
                   type="button"
-                  className="text-[12px] font-medium text-dark transition hover:text-red-500"
+                  className="text-[12px] font-medium text-dark transition hover:text-red-500 btn"
                 >
                   Forgot Password?
                 </button>
@@ -111,7 +111,7 @@ const Login = () => {
 
               <button
                 type="submit"
-                className="group flex h-11 w-full items-center justify-center  mt-10  gap-3 bg-primary px-8 py-3 rounded-md shadow-lg text-[11px] font-semibold tracking-[0.15em] text-white transition duration-300 "
+                className="group flex h-11 w-full items-center justify-center  mt-10  gap-3 bg-primary px-8 py-3 rounded-md shadow-lg text-[11px] font-semibold tracking-[0.15em] text-white transition duration-300  btn"
               >
                 Log in
                 <FiArrowRight
@@ -125,7 +125,7 @@ const Login = () => {
               Don't have an account?{" "}
               <button
                 type="button"
-                className="font-semibold text-black hover:underline"
+                className="font-semibold text-black hover:underline btn"
               >
                 Create Account
               </button>

@@ -40,7 +40,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
           <button
             type="button"
             onClick={() => toggleWishlist(product)}
-            className={`flex h-9 w-9 items-center justify-center rounded-full backdrop-blur transition ${
+            className={`btn flex h-9 w-9 items-center justify-center rounded-full backdrop-blur transition ${
               liked
                 ? "bg-primary text-light"
                 : "bg-white/90 text-dark hover:bg-primary hover:text-light"
@@ -60,7 +60,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
               setAdded(true);
               window.setTimeout(() => setAdded(false), 1400);
             }}
-            className={`flex h-9 w-9 items-center justify-center rounded-full backdrop-blur transition ${
+            className={`btn flex h-9 w-9 items-center justify-center rounded-full backdrop-blur transition ${
               added
                 ? "bg-primary text-light"
                 : "bg-white/90 text-dark hover:bg-primary hover:text-light"

@@ -364,7 +364,7 @@ const Appointments: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={exportCSV}
-              className="flex items-center gap-2 rounded-lg  bg-white px-3 py-2.5 text-sm font-medium text-dark transition hover:bg-[#FEF1E8]"
+              className="flex items-center gap-2 rounded-lg  bg-white px-3 py-2.5 text-sm font-medium text-dark transition hover:bg-[#FEF1E8] btn"
             >
               <FiDownload size={15} />
               Export CSV
@@ -376,7 +376,7 @@ const Appointments: React.FC = () => {
                   "Connect your appointment creation form to add a new booking.",
                 )
               }
-              className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-dark transition hover:bg-hover"
+              className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-dark transition hover:bg-hover btn"
             >
               <FiPlus size={16} />
               New Appointment
@@ -479,7 +479,7 @@ const Appointments: React.FC = () => {
               <button
                 key={tab}
                 onClick={() => changeTab(tab)}
-                className={`flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-xs font-medium transition ${
+                className={`btn flex shrink-0 items-center gap-2 rounded-md px-3 py-2 text-xs font-medium transition ${
                   activeTab === tab
                     ? "bg-primary text-dark "
                     : "text-gray-500 hover:bg-gray-100 hover:text-gray-800"
@@ -504,7 +504,7 @@ const Appointments: React.FC = () => {
               <button
                 key={mode}
                 onClick={() => setViewMode(mode)}
-                className={`rounded-md px-3 py-2 text-xs font-medium transition ${
+                className={`btn rounded-md px-3 py-2 text-xs font-medium transition ${
                   viewMode === mode
                     ? "bg-[#f1eadb] text-[#765719]"
                     : "text-gray-500 hover:bg-gray-50"
@@ -519,7 +519,7 @@ const Appointments: React.FC = () => {
         {notice && (
           <div className="mb-4 flex items-center justify-between gap-3 rounded-lg border border-[#e5d6b5] bg-[#fff9ec] px-4 py-3 text-sm text-[#765719]">
             <span>{notice}</span>
-            <button
+            <button className="btn"
               onClick={() => setNotice("")}
               aria-label="Dismiss notification"
             >
@@ -646,7 +646,7 @@ const Appointments: React.FC = () => {
                                   : appointment.id,
                               )
                             }
-                            className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
+                            className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 btn"
                           >
                             <FiMoreHorizontal size={19} />
                           </button>
@@ -658,7 +658,7 @@ const Appointments: React.FC = () => {
                                   setSelectedAppointment(appointment);
                                   setOpenActionId(null);
                                 }}
-                                className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-medium text-gray-700 transition hover:bg-[#f7f3ea] hover:text-[#765719]"
+                                className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-medium text-gray-700 transition hover:bg-[#f7f3ea] hover:text-[#765719] btn"
                               >
                                 <FiEye size={15} />
                                 View details
@@ -669,7 +669,7 @@ const Appointments: React.FC = () => {
                                   setDeleteAppointment(appointment);
                                   setOpenActionId(null);
                                 }}
-                                className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-medium text-rose-600 transition hover:bg-rose-50"
+                                className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-medium text-rose-600 transition hover:bg-rose-50 btn"
                               >
                                 <FiTrash2 size={15} />
                                 Delete
@@ -724,7 +724,7 @@ const Appointments: React.FC = () => {
                   onClick={() =>
                     setCurrentPage((page) => Math.max(1, page - 1))
                   }
-                  className="rounded-lg border border-gray-200 p-2 text-gray-500 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-lg border border-gray-200 p-2 text-gray-500 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 btn"
                   aria-label="Previous page"
                 >
                   <FiChevronLeft size={15} />
@@ -737,7 +737,7 @@ const Appointments: React.FC = () => {
                   <button
                     key={page}
                     onClick={() => setCurrentPage(page)}
-                    className={`h-8 min-w-8 rounded-lg px-2 text-xs font-medium transition ${
+                    className={`btn h-8 min-w-8 rounded-lg px-2 text-xs font-medium transition ${
                       currentPage === page
                         ? "bg-primary text-dark"
                         : "text-gray-500 hover:bg-gray-100"
@@ -752,7 +752,7 @@ const Appointments: React.FC = () => {
                   onClick={() =>
                     setCurrentPage((page) => Math.min(totalPages, page + 1))
                   }
-                  className="rounded-lg border border-gray-200 p-2 text-gray-500 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-lg border border-gray-200 p-2 text-gray-500 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 btn"
                   aria-label="Next page"
                 >
                   <FiChevronRight size={15} />
@@ -773,7 +773,7 @@ const Appointments: React.FC = () => {
                 <button
                   key={appointment.id}
                   onClick={() => setSelectedAppointment(appointment)}
-                  className="flex w-full flex-col gap-3 rounded-xl border border-gray-100 p-4 text-left transition hover:border-[#d6c49b] hover:bg-[#fcfbf8] sm:flex-row sm:items-center sm:justify-between"
+                  className="flex w-full flex-col gap-3 rounded-xl border border-gray-100 p-4 text-left transition hover:border-[#d6c49b] hover:bg-[#fcfbf8] sm:flex-row sm:items-center sm:justify-between btn"
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f1eadb] text-xs font-bold text-[#765719]">
@@ -866,14 +866,14 @@ const Appointments: React.FC = () => {
             <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <button
                 onClick={() => setDeleteAppointment(null)}
-                className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 btn"
               >
                 Cancel
               </button>
 
               <button
                 onClick={confirmDelete}
-                className="flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700"
+                className="flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700 btn"
               >
                 <FiTrash2 size={15} />
                 Delete Appointment

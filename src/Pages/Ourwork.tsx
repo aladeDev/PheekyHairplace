@@ -1,5 +1,5 @@
 import assets from "../assets/assets";
-import { FiCheck } from "react-icons/fi";
+ import { FiCheck } from "react-icons/fi";
 import { PiStarFourBold } from "react-icons/pi";
 import PageHero from "../components/PageHero";
 

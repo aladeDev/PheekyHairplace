@@ -330,7 +330,7 @@ const Wigs: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={exportInventory}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#e8e4da] bg-white px-3 py-2.5 text-xs font-semibold text-[#59564d] transition hover:bg-[#f8f5ed] sm:text-sm"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#e8e4da] bg-white px-3 py-2.5 text-xs font-semibold text-[#59564d] transition hover:bg-[#f8f5ed] sm:text-sm btn"
             >
               <FiDownload size={15} />
               Export Inventory
@@ -338,7 +338,7 @@ const Wigs: React.FC = () => {
 
             <button
               onClick={() => setShowAdjustment(true)}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#e8e4da] bg-white px-3 py-2.5 text-xs font-semibold text-[#59564d] transition hover:bg-[#f8f5ed] sm:text-sm"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#e8e4da] bg-white px-3 py-2.5 text-xs font-semibold text-[#59564d] transition hover:bg-[#f8f5ed] sm:text-sm btn"
             >
               <FiSliders size={15} />
               Stock Adjustment
@@ -346,7 +346,7 @@ const Wigs: React.FC = () => {
 
             <button
               onClick={() => setShowAddModal(true)}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-dark shadow-sm transition hover:bg-hover sm:text-sm"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-dark shadow-sm transition hover:bg-hover sm:text-sm btn"
             >
               <FiPlus size={16} />
               Add New Wig
@@ -443,7 +443,7 @@ const Wigs: React.FC = () => {
                       }
                       resetPage();
                     }}
-                    className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                    className={`btn rounded-lg px-3 py-2 text-xs font-semibold transition ${
                       activeTab === tab ||
                       (category === tab &&
                         ["Bone Straight", "Body Wave"].includes(tab))
@@ -465,7 +465,7 @@ const Wigs: React.FC = () => {
                   setSearch("");
                   resetPage();
                 }}
-                className="rounded-lg px-3 py-2 text-xs font-semibold text-[#77736a] hover:bg-[#f7f5f0]"
+                className="rounded-lg px-3 py-2 text-xs font-semibold text-[#77736a] hover:bg-[#f7f5f0] btn"
               >
                 Reset
               </button>
@@ -551,7 +551,7 @@ const Wigs: React.FC = () => {
               <button
                 onClick={() => setShowAdjustment(true)}
                 title="Filter and adjust inventory"
-                className="rounded-lg border border-[#ebe8e0] p-2 text-[#858176] hover:bg-[#f8f6f1]"
+                className="rounded-lg border border-[#ebe8e0] p-2 text-[#858176] hover:bg-[#f8f6f1] btn"
               >
                 <FiFilter size={15} />
               </button>
@@ -688,7 +688,7 @@ const Wigs: React.FC = () => {
                         onClick={() =>
                           setMenuId(menuId === wig.id ? null : wig.id)
                         }
-                        className="rounded-md p-2 text-[#888378] transition hover:bg-[#f1eee6] hover:text-[#76591d]"
+                        className="rounded-md p-2 text-[#888378] transition hover:bg-[#f1eee6] hover:text-[#76591d] btn"
                         aria-label={`Actions for ${wig.name}`}
                       >
                         <FiMoreHorizontal size={17} />
@@ -701,7 +701,7 @@ const Wigs: React.FC = () => {
                               setSelectedWig(wig);
                               setMenuId(null);
                             }}
-                            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-xs text-[#5c584f] hover:bg-[#f7f5ef]"
+                            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-xs text-[#5c584f] hover:bg-[#f7f5ef] btn"
                           >
                             <FiEye size={14} />
                             View details
@@ -712,14 +712,14 @@ const Wigs: React.FC = () => {
                               setShowAdjustment(true);
                               setMenuId(null);
                             }}
-                            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-xs text-[#5c584f] hover:bg-[#f7f5ef]"
+                            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-xs text-[#5c584f] hover:bg-[#f7f5ef] btn"
                           >
                             <FiEdit2 size={14} />
                             Adjust stock
                           </button>
                           <button
                             onClick={() => deleteWig(wig.id)}
-                            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-xs text-[#c65349] hover:bg-[#fff0ee]"
+                            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-xs text-[#c65349] hover:bg-[#fff0ee] btn"
                           >
                             <FiTrash2 size={14} />
                             Delete product
@@ -783,7 +783,7 @@ const Wigs: React.FC = () => {
               <button
                 disabled={page === 1}
                 onClick={() => setPage((previous) => previous - 1)}
-                className="rounded-md border border-[#eae6dc] p-2 text-[#716d64] hover:bg-[#f7f5ef] disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-md border border-[#eae6dc] p-2 text-[#716d64] hover:bg-[#f7f5ef] disabled:cursor-not-allowed disabled:opacity-40 btn"
                 aria-label="Previous page"
               >
                 <FiChevronLeft size={15} />
@@ -798,7 +798,7 @@ const Wigs: React.FC = () => {
                   <button
                     key={pageNumber}
                     onClick={() => setPage(pageNumber)}
-                    className={`h-8 min-w-8 rounded-md px-2 text-xs font-semibold transition ${
+                    className={`btn h-8 min-w-8 rounded-md px-2 text-xs font-semibold transition ${
                       page === pageNumber
                         ? "bg-primary text-dark"
                         : "text-[#716d64] hover:bg-[#f2efe8]"
@@ -815,7 +815,7 @@ const Wigs: React.FC = () => {
               {totalPages > 3 && (
                 <button
                   onClick={() => setPage(totalPages)}
-                  className={`h-8 min-w-8 rounded-md px-2 text-xs font-semibold ${
+                  className={`btn h-8 min-w-8 rounded-md px-2 text-xs font-semibold ${
                     page === totalPages
                       ? "bg-primary text-dark"
                       : "text-[#716d64] hover:bg-[#f2efe8]"
@@ -828,7 +828,7 @@ const Wigs: React.FC = () => {
               <button
                 disabled={page === totalPages}
                 onClick={() => setPage((previous) => previous + 1)}
-                className="rounded-md border border-[#eae6dc] p-2 text-[#716d64] hover:bg-[#f7f5ef] disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-md border border-[#eae6dc] p-2 text-[#716d64] hover:bg-[#f7f5ef] disabled:cursor-not-allowed disabled:opacity-40 btn"
                 aria-label="Next page"
               >
                 <FiChevronRight size={15} />
@@ -909,7 +909,7 @@ const Wigs: React.FC = () => {
 
           <button
             onClick={() => setSelectedWig(null)}
-            className="mt-5 w-full rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-dark hover:bg-hover"
+            className="mt-5 w-full rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-dark hover:bg-hover btn"
           >
             Close Details
           </button>
@@ -1014,7 +1014,7 @@ function Modal({
           </div>
           <button
             onClick={onClose}
-            className="rounded-lg p-2 text-[#89857b] hover:bg-[#f5f2eb] hover:text-[#302b20]"
+            className="rounded-lg p-2 text-[#89857b] hover:bg-[#f5f2eb] hover:text-[#302b20] btn"
             aria-label="Close modal"
           >
             <FiX size={19} />

@@ -66,7 +66,7 @@ const AdminSidebar = ({ isOpen, onClose }: AdminSidebarProps) => {
           type="button"
           onClick={onClose}
           aria-label="Dismiss navigation backdrop"
-          className="fixed inset-0 z-40 cursor-default bg-[#211912]/35 lg:hidden"
+          className="fixed inset-0 z-40 cursor-default bg-[#211912]/35 lg:hidden btn btn-overlay"
         />
       )}
 

@@ -39,7 +39,7 @@ const ProductRating = ({ productId, reviews, onRate }: ProductRatingProps) => {
               onClick={() => handleRating(star)}
               onMouseEnter={() => setHoverRating(star)}
               onMouseLeave={() => setHoverRating(0)}
-              className="text-xl transition-transform hover:scale-110"
+              className="text-xl transition-transform hover:scale-110 btn"
               aria-label={`Rate ${star} stars`}
             >
               <span

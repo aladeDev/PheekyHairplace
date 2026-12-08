@@ -90,7 +90,7 @@ const About = () => {
       >
         <a
           href="/our-work"
-          className="inline-flex items-center gap-3 rounded-md bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-hover"
+          className="inline-flex items-center gap-3 rounded-md btn px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-hover"
         >
           View Our Work
         </a>

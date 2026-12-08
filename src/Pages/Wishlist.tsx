@@ -81,14 +81,14 @@ const Wishlist = () => {
                     <div className="mt-6 flex gap-3 sm:hidden">
                       <button
                         onClick={() => removeFromWishlist(product.id)}
-                        className="flex-1 rounded-lg border border-gray-300 px-4 py-3 text-sm font-semibold text-black transition hover:border-red-400 hover:text-red-500"
+                        className="flex-1 rounded-lg border border-gray-300 px-4 py-3 text-sm font-semibold text-black transition hover:border-red-400 hover:text-red-500 btn"
                       >
                         Remove
                       </button>
 
                       <button
                         onClick={() => addToCart(product)}
-                        className="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-accent"
+                        className="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-accent btn"
                       >
                         <FiShoppingBag />
                         Add to Cart
@@ -100,14 +100,14 @@ const Wishlist = () => {
                   <div className="hidden items-center gap-6 px-6 sm:flex">
                     <button
                       onClick={() => removeFromWishlist(product.id)}
-                      className="rounded-lg px-4 py-2 text-base font-medium text-accent transition hover:border hover:text-red-500"
+                      className="rounded-lg px-4 py-2 text-base font-medium text-accent transition hover:border hover:text-red-500 btn"
                     >
                       Remove
                     </button>
 
                     <button
                       onClick={() => addToCart(product)}
-                      className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-base font-semibold text-white shadow-md transition duration-300 hover:bg-accent hover:shadow-lg"
+                      className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-base font-semibold text-white shadow-md transition duration-300 hover:bg-accent hover:shadow-lg btn"
                     >
                       <FiShoppingBag />
                       Add to Cart

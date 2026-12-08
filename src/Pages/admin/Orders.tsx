@@ -329,7 +329,7 @@ const Orders: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={exportOrders}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#e9e4da] bg-white px-3.5 py-2.5 text-xs font-semibold transition hover:bg-[#f6f2e9]"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#e9e4da] bg-white px-3.5 py-2.5 text-xs font-semibold transition hover:bg-[#f6f2e9] btn"
             >
               <FiDownload />
               Export Manifest
@@ -451,7 +451,7 @@ const Orders: React.FC = () => {
                 setActiveTab("All Orders");
                 setCurrentPage(1);
               }}
-              className="flex items-center gap-2 self-start text-[10px] font-semibold text-[#8c7445] hover:text-[#292821] sm:self-auto"
+              className="flex items-center gap-2 self-start text-[10px] font-semibold text-[#8c7445] hover:text-[#292821] sm:self-auto btn"
             >
               <FiRefreshCw />
               Reset filters
@@ -467,7 +467,7 @@ const Orders: React.FC = () => {
                   setActiveTab(tab);
                   setCurrentPage(1);
                 }}
-                className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-[10px] font-semibold transition ${
+                className={`btn flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-[10px] font-semibold transition ${
                   activeTab === tab
                     ? "bg-[#a58a52] text-white"
                     : "bg-[#f8f7f4] text-[#706d65] hover:bg-[#eeeae1]"
@@ -532,7 +532,7 @@ const Orders: React.FC = () => {
 
             <button
               onClick={() => setShowFilters((value) => !value)}
-              className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-xs transition ${
+              className={`btn flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-xs transition ${
                 showFilters
                   ? "border-[#a58a52] bg-[#faf4e7]"
                   : "border-[#eae7df] hover:bg-[#f8f7f4]"
@@ -649,7 +649,7 @@ const Orders: React.FC = () => {
                         <button
                           title="View order"
                           onClick={() => setSelectedOrder(order)}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#eae7df] text-[#706d65] transition hover:border-[#b49a62] hover:bg-[#faf3e4] hover:text-[#8d6d2f]"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#eae7df] text-[#706d65] transition hover:border-[#b49a62] hover:bg-[#faf3e4] hover:text-[#8d6d2f] btn"
                         >
                           <FiEye className="text-sm" />
                         </button>
@@ -659,7 +659,7 @@ const Orders: React.FC = () => {
                             onClick={() =>
                               updateStatus(order.id, "Awaiting Crafting")
                             }
-                            className="whitespace-nowrap rounded-lg bg-primary px-2.5 py-2 text-[9px] font-semibold text-dark transition hover:bg-hover"
+                            className="whitespace-nowrap rounded-lg bg-primary px-2.5 py-2 text-[9px] font-semibold text-dark transition hover:bg-hover btn"
                           >
                             Approve
                           </button>
@@ -668,21 +668,21 @@ const Orders: React.FC = () => {
                             onClick={() =>
                               updateStatus(order.id, "Ready for Pickup")
                             }
-                            className="whitespace-nowrap rounded-lg bg-[#f3e9d3] px-2.5 py-2 text-[9px] font-semibold text-[#85662d] transition hover:bg-[#ead8b3]"
+                            className="whitespace-nowrap rounded-lg bg-[#f3e9d3] px-2.5 py-2 text-[9px] font-semibold text-[#85662d] transition hover:bg-[#ead8b3] btn"
                           >
                             Ready
                           </button>
                         ) : order.status === "Ready for Pickup" ? (
                           <button
                             onClick={() => updateStatus(order.id, "Shipped")}
-                            className="whitespace-nowrap rounded-lg bg-[#e6f0ff] px-2.5 py-2 text-[9px] font-semibold text-[#3466a5] transition hover:bg-[#d5e5fb]"
+                            className="whitespace-nowrap rounded-lg bg-[#e6f0ff] px-2.5 py-2 text-[9px] font-semibold text-[#3466a5] transition hover:bg-[#d5e5fb] btn"
                           >
                             Ship
                           </button>
                         ) : order.status === "Shipped" ? (
                           <button
                             onClick={() => updateStatus(order.id, "Delivered")}
-                            className="whitespace-nowrap rounded-lg bg-[#e5f5e9] px-2.5 py-2 text-[9px] font-semibold text-[#278047] transition hover:bg-[#d1ebd8]"
+                            className="whitespace-nowrap rounded-lg bg-[#e5f5e9] px-2.5 py-2 text-[9px] font-semibold text-[#278047] transition hover:bg-[#d1ebd8] btn"
                           >
                             Deliver
                           </button>
@@ -716,7 +716,7 @@ const Orders: React.FC = () => {
                           setPayment("All Channels");
                           setActiveTab("All Orders");
                         }}
-                        className="mt-3 text-xs font-semibold text-[#98763a] hover:underline"
+                        className="mt-3 text-xs font-semibold text-[#98763a] hover:underline btn"
                       >
                         Clear filters
                       </button>
@@ -742,7 +742,7 @@ const Orders: React.FC = () => {
               <button
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#eae7df] text-xs disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#eae7df] text-xs disabled:cursor-not-allowed disabled:opacity-40 btn"
               >
                 <FiChevronLeft />
               </button>
@@ -752,7 +752,7 @@ const Orders: React.FC = () => {
                   <button
                     key={page}
                     onClick={() => setCurrentPage(page)}
-                    className={`h-8 min-w-8 rounded-lg px-2 text-[10px] font-semibold transition ${
+                    className={`btn h-8 min-w-8 rounded-lg px-2 text-[10px] font-semibold transition ${
                       currentPage === page
                         ? "bg-[#8d7139] text-white"
                         : "border border-[#eae7df] hover:bg-[#f8f5ed]"
@@ -768,7 +768,7 @@ const Orders: React.FC = () => {
                 onClick={() =>
                   setCurrentPage((page) => Math.min(totalPages, page + 1))
                 }
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#eae7df] text-xs disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#eae7df] text-xs disabled:cursor-not-allowed disabled:opacity-40 btn"
               >
                 <FiChevronRight />
               </button>
@@ -795,7 +795,7 @@ const Orders: React.FC = () => {
           {notice}
           <button
             onClick={() => setNotice("")}
-            className="ml-2 text-white/70 hover:text-white"
+            className="ml-2 text-white/70 hover:text-white btn"
           >
             <FiX />
           </button>

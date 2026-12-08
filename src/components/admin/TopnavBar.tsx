@@ -26,7 +26,7 @@ const AdminTopbar = ({
           <button
             type="button"
             onClick={onMenuClick}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-xl text-dark transition hover:bg-[#FEF1E8] lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-xl text-dark transition hover:bg-[#FEF1E8] lg:hidden btn"
             aria-label={
               isSidebarOpen ? "Close navigation menu" : "Open navigation menu"
             }

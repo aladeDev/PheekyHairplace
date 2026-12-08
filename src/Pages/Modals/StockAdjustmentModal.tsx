@@ -162,14 +162,14 @@ const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-[#e5dfd3] bg-white px-4 py-2.5 text-sm font-semibold text-[#665f56] transition hover:bg-[#f7f4ee]"
+              className="rounded-xl border border-[#e5dfd3] bg-white px-4 py-2.5 text-sm font-semibold text-[#665f56] transition hover:bg-[#f7f4ee] btn"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={!currentWig || quantity === "" || Number(quantity) < 0}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#76591d] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#604714] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#76591d] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#604714] disabled:cursor-not-allowed disabled:opacity-50 btn"
             >
               <FiPlus size={15} />
               Save Adjustment

@@ -151,7 +151,7 @@ const ProductDetails = () => {
               <div className="flex h-12 items-center border border-gray">
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="w-10 hover:bg-primary h-full border border-light shadow hover:text-light hover:font-bold text-center flex justify-center items-center"
+                  className="w-10 hover:bg-primary h-full border border-light shadow hover:text-light hover:font-bold text-center flex justify-center items-center btn"
                 >
                   <FaMinus />
                 </button>
@@ -162,7 +162,7 @@ const ProductDetails = () => {
 
                 <button
                   onClick={() => setQuantity(quantity + 1)}
-                  className="w-10 hover:bg-primary h-full border border-light shadow hover:text-light hover:font-bold text-center flex justify-center items-center"
+                  className="w-10 hover:bg-primary h-full border border-light shadow hover:text-light hover:font-bold text-center flex justify-center items-center btn"
                 >
                   <BiPlus />
                 </button>
@@ -172,7 +172,7 @@ const ProductDetails = () => {
                 type="button"
                 onClick={() => product && toggleWishlist(product)}
                 aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
-                className={`flex h-12 w-12 items-center justify-center border shadow transition ${
+                className={`btn flex h-12 w-12 items-center justify-center border shadow transition ${
                   liked
                     ? "border-primary bg-primary text-light"
                     : "border-light bg-white text-dark hover:bg-primary hover:text-light"
@@ -198,7 +198,7 @@ const ProductDetails = () => {
                   quantity,
                 })
               }
-              className="mt-10 inline-flex items-center text-center justify-center gap-3 bg-primary hover:bg-secondary transition-all duration-300 text-white px-8 py-3 rounded-md font-medium shadow-lg"
+              className="mt-10 inline-flex items-center text-center justify-center gap-3 bg-primary hover:bg-secondary transition-all duration-300 text-white px-8 py-3 rounded-md font-medium shadow-lg btn"
             >
               <FiShoppingBag size={16} />
               Add to Bag

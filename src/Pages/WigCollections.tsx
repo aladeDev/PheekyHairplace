@@ -72,7 +72,7 @@ const WigCollections = () => {
                 <button
                   onClick={() => navigate(`/shop?product=${wig.id}`)}
                   aria-label={`View ${wig.name} in shop`}
-                  className="mt-3 flex h-9 w-9 items-center justify-center rounded-full border border-primary/40 text-accent transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white"
+                  className="mt-3 flex h-9 w-9 items-center justify-center rounded-full border border-primary/40 text-accent transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white btn"
                 >
                   <FaPlus />
                 </button>
@@ -85,7 +85,7 @@ const WigCollections = () => {
           <div className="mt-12 flex justify-center">
             <button
               onClick={() => setVisibleCount(products.length)}
-              className="rounded-md bg-primary px-8 py-3 font-medium text-white transition-all duration-300 hover:bg-secondary"
+              className="rounded-md bg-primary px-8 py-3 font-medium text-white transition-all duration-300 hover:bg-secondary btn"
             >
               View More
             </button>

@@ -151,13 +151,13 @@ const OrderDetailsModal: React.FC<OrderDetailsModalProps> = ({
         <div className="flex flex-col-reverse gap-2 border-t border-[#efede7] pt-4 sm:flex-row sm:justify-end">
           <button
             onClick={onClose}
-            className="rounded-lg border border-[#e8e4db] px-4 py-2.5 text-xs font-semibold hover:bg-[#f8f7f4]"
+            className="rounded-lg border border-[#e8e4db] px-4 py-2.5 text-xs font-semibold hover:bg-[#f8f7f4] btn"
           >
             Close
           </button>
           <button
             onClick={onDone}
-            className="rounded-lg bg-[#211f1a] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#a58a52]"
+            className="rounded-lg bg-[#211f1a] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#a58a52] btn"
           >
             <span className="inline-flex items-center gap-2">
               <FiCheck />

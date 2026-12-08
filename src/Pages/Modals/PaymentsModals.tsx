@@ -60,7 +60,7 @@ export const TransactionDetailsModal: React.FC<TransactionDetailsModalProps> = (
           type="button"
           aria-label="Close transaction details"
           onClick={onClose}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#eeeae2] text-lg hover:bg-[#f7f6f3]"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#eeeae2] text-lg hover:bg-[#f7f6f3] btn"
         >
           <FiX />
         </button>
@@ -118,7 +118,7 @@ export const TransactionDetailsModal: React.FC<TransactionDetailsModalProps> = (
             link.click();
             URL.revokeObjectURL(url);
           }}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#80611c] py-3 text-sm font-semibold text-white transition hover:bg-[#654b12]"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#80611c] py-3 text-sm font-semibold text-white transition hover:bg-[#654b12] btn"
         >
           <FiDownload size={16} />
           Download Transaction Receipt
@@ -156,7 +156,7 @@ export const LogTransactionModal: React.FC<LogTransactionModalProps> = ({
           type="button"
           aria-label="Close log transaction"
           onClick={onClose}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#eeeae2] text-lg hover:bg-[#f7f6f3]"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#eeeae2] text-lg hover:bg-[#f7f6f3] btn"
         >
           <FiX />
         </button>
@@ -254,13 +254,13 @@ export const LogTransactionModal: React.FC<LogTransactionModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-[#e9e5dc] px-5 py-3 text-sm font-medium hover:bg-[#f7f6f3]"
+            className="rounded-lg border border-[#e9e5dc] px-5 py-3 text-sm font-medium hover:bg-[#f7f6f3] btn"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="flex items-center justify-center gap-2 rounded-lg bg-[#80611c] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#654b12]"
+            className="flex items-center justify-center gap-2 rounded-lg bg-[#80611c] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#654b12] btn"
           >
             <FiPlus size={16} />
             Save Transaction

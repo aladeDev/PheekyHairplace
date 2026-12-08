@@ -127,7 +127,7 @@ const Shop = () => {
           {search && (
             <button
               onClick={() => setSearch("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-dark/60"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-dark/60 btn"
             >
               <FiX size={13} />
             </button>
@@ -176,7 +176,7 @@ const Shop = () => {
                   <button
                     key={number}
                     onClick={() => setPage(number)}
-                    className={`h-8 w-8 text-xs ${
+                    className={` h-8 w-8 text-xs ${
                       page === number
                         ? "bg-primary text-light rounded-full"
                         : "text-dark"
@@ -191,7 +191,7 @@ const Shop = () => {
                   onClick={() =>
                     setPage((prev) => Math.min(prev + 1, totalPages))
                   }
-                  className="h-6 px-2 text-xs disabled:opacity-30"
+                  className="h-6 px-2 text-xs disabled:opacity-30 "
                 >
                   <IoIosArrowForward />
                 </button>
@@ -229,7 +229,7 @@ const EmptyState = ({ resetFilters }: { resetFilters: () => void }) => {
 
       <button
         onClick={resetFilters}
-        className="mt-6 border border-deep-rose rounded-md px-6 py-3 text-[10px] uppercase tracking-[0.2em] transition hover:bg-primary hover:text-white"
+        className="mt-6 border border-deep-rose rounded-md px-6 py-3 text-[10px] uppercase tracking-[0.2em] transition hover:bg-primary hover:text-white btn"
       >
         Clear Filters
       </button>
@@ -267,22 +267,30 @@ const MobileFilterPanel = ({
   close,
 }: MobileFilterPanelProps) => {
   return (
-    <div className="fixed inset-0 z-50 bg-black/30">
-      <div className="absolute left-1/2 top-5 max-h-[90vh] w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 overflow-y-auto rounded-2xl bg-light-pink p-6 shadow-2xl md:p-8">
-        <div className="mb-8 flex items-center justify-between">
-          <h2
-            className="font-serif text-3xl italic text-dark"
-            style={{
-              fontFamily: "Cormorant Garamond, serif",
-            }}
-          >
-            Filters
-          </h2>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-dark/45 p-4 backdrop-blur-sm">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="shop-filter-title"
+        className="shop-filter-panel max-h-[min(90vh,760px)] w-full max-w-xl overflow-y-auto rounded-3xl border border-white/80 bg-white p-6 shadow-2xl md:p-8"
+      >
+        <div className="mb-7 flex items-center justify-between border-b border-primary/20 pb-5">
+          <div>
+            <p className="mb-1 text-[9px] font-semibold uppercase tracking-[0.25em] text-deep-rose">
+              Refine your selection
+            </p>
+            <h2
+              id="shop-filter-title"
+              className="font-serif text-3xl italic text-dark"
+            >
+              Filters
+            </h2>
+          </div>
 
           <button
             onClick={close}
             aria-label="Close filters"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D8C9BD] text-dark transition hover:bg-dark hover:text-white"
+            className="filter-close flex h-10 w-10 items-center justify-center rounded-full border border-primary/30 text-dark transition hover:bg-dark hover:text-white btn"
           >
             <FiX size={20} />
           </button>
@@ -299,17 +307,17 @@ const MobileFilterPanel = ({
           setPrice={setPrice}
         />
 
-        <div className="mt-8 flex gap-3 border-t border-[#E6D9D0] pt-6">
+        <div className="mt-8 flex gap-3 border-t border-primary/20 pt-6">
           <button
             onClick={resetFilters}
-            className="flex-1 rounded-full border border-[#D8C9BD] py-3 text-[10px] uppercase tracking-[0.2em] text-dark transition hover:border-dark"
+            className="filter-action-reset flex-1 rounded-full border border-primary/35 py-3 text-[10px] uppercase tracking-[0.2em] text-dark transition hover:border-deep-rose btn"
           >
             Reset
           </button>
 
           <button
             onClick={close}
-            className="flex-1 rounded-full bg-dark py-3 text-[10px] uppercase tracking-[0.2em] text-white transition hover:bg-primary"
+            className="filter-action-apply flex-1 rounded-full py-3 text-[10px] uppercase tracking-[0.2em] text-white transition btn"
           >
             Apply
           </button>
@@ -361,10 +369,11 @@ const ShopFiltersMobileContent = ({
           <button
             key={item}
             onClick={() => setCategory(category === item ? "" : item)}
-            className={`rounded-lg border px-3 py-3 text-left text-xs transition ${
+            aria-pressed={category === item}
+            className={`filter-option btn rounded-xl border px-3 py-3 text-left text-xs transition ${
               category === item
                 ? "border-primary bg-primary text-white"
-                : "border-[#E0D9D4] text-dark hover:border-primary"
+                : "border-[#E0D9D4] bg-white text-dark hover:border-deep-rose"
             }`}
           >
             {item}
@@ -381,10 +390,11 @@ const ShopFiltersMobileContent = ({
           <button
             key={item}
             onClick={() => setLength(length === item ? "" : item)}
-            className={`rounded-md border py-2 text-xs transition ${
+            aria-pressed={length === item}
+            className={`filter-option btn rounded-lg border py-2 text-xs transition ${
               length === item
                 ? "border-primary bg-primary text-white"
-                : "border-[#E0D9D4] text-dark hover:border-primary"
+                : "border-[#E0D9D4] bg-white text-dark hover:border-primary"
             }`}
           >
             {item}"
@@ -423,7 +433,9 @@ const ShopFiltersMobileContent = ({
           <button
             key={item.value}
             onClick={() => setColor(color === item.value ? "" : item.value)}
-            className={`h-9 w-9 rounded-full border p-1 transition ${
+            aria-label={`${item.name} hair color`}
+            aria-pressed={color === item.value}
+            className={`filter-color  h-10 w-10 rounded-full border p-1 transition ${
               color === item.value ? "border-primary" : "border-transparent"
             }`}
           >

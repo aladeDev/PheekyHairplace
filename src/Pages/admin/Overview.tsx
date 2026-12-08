@@ -295,7 +295,7 @@ const Overview: React.FC = () => {
 
             <button
               onClick={exportReport}
-              className="flex items-center gap-1.5 rounded-lg bg-primary hover:bg-hover px-3 py-2 cursor-pointer text-[15px] font-semibold text-dark transition"
+              className="flex items-center gap-1.5 rounded-lg bg-primary hover:bg-hover px-3 py-2 cursor-pointer text-[15px] font-semibold text-dark transition btn"
             >
               <FiDownload size={13} />
               Export Report
@@ -314,7 +314,7 @@ const Overview: React.FC = () => {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
               <button
                 onClick={() => navigate("/admin/products")}
-                className="flex items-center gap-1.5 rounded-sm bg-primary hover:bg-hover cursor-pointer px-3 py-2 text-[9px] font-semibold text-white"
+                className="flex items-center gap-1.5 rounded-sm bg-primary hover:bg-hover cursor-pointer px-3 py-2 text-[9px] font-semibold text-white btn"
               >
                 <FiUserPlus size={13} className="text-white" />
                 Add Wig
@@ -322,7 +322,7 @@ const Overview: React.FC = () => {
 
               <button
                 onClick={() => navigate("/services")}
-                className="flex items-center gap-1.5 rounded-sm bg-primary hover:bg-hover cursor-pointer px-3 py-2 text-[9px] font-semibold text-white "
+                className="flex items-center gap-1.5 rounded-sm bg-primary hover:bg-hover cursor-pointer px-3 py-2 text-[9px] font-semibold text-white  btn"
               >
                 <FiPlus size={13} className="text-white" />
                 Add Service
@@ -330,7 +330,7 @@ const Overview: React.FC = () => {
 
               <button
                 onClick={() => navigate("/admin/orders")}
-                className="flex items-center gap-1.5 rounded-sm bg-primary hover:bg-hover cursor-pointer px-3 py-2 text-[9px] font-semibold text-white "
+                className="flex items-center gap-1.5 rounded-sm bg-primary hover:bg-hover cursor-pointer px-3 py-2 text-[9px] font-semibold text-white  btn"
               >
                 <FiCalendar size={13} className="text-white" />
                 View Bookings
@@ -338,7 +338,7 @@ const Overview: React.FC = () => {
 
               <button
                 onClick={() => navigate("/admin/settings")}
-                className="flex items-center gap-1.5 rounded-sm bg-primary hover:bg-hover cursor-pointer px-3 py-2 text-[9px] font-semibold text-white"
+                className="flex items-center gap-1.5 rounded-sm bg-primary hover:bg-hover cursor-pointer px-3 py-2 text-[9px] font-semibold text-white btn"
               >
                 <FiScissors size={13} className="text-white" />
                 Add Stylist
@@ -389,7 +389,7 @@ const Overview: React.FC = () => {
               <div className="flex items-center gap-1 rounded-xl bg-[#f5f4f2] p-1">
                 <button
                   onClick={() => setChartPeriod("week")}
-                  className={`rounded-md px-2 py-1 text-[8px] ${
+                  className={`btn rounded-md px-2 py-1 text-[8px] ${
                     period === "week"
                       ? "bg-white font-semibold text-[#4e4841] shadow-sm"
                       : "text-accent"
@@ -400,7 +400,7 @@ const Overview: React.FC = () => {
 
                 <button
                   onClick={() => setChartPeriod("month")}
-                  className={`rounded-md px-2 py-1 text-[8px] ${
+                  className={`btn rounded-md px-2 py-1 text-[8px] ${
                     period === "month"
                       ? "bg-white font-semibold text-[#4e4841] shadow-sm"
                       : "text-accent"
@@ -411,7 +411,7 @@ const Overview: React.FC = () => {
 
                 <button
                   onClick={() => setChartPeriod("year")}
-                  className={`rounded-md px-2 py-1 text-[10px] ${
+                  className={`btn rounded-md px-2 py-1 text-[10px] ${
                     period === "year"
                       ? "bg-white font-semibold text-[#4e4841] shadow-sm"
                       : "text-accent"
@@ -645,7 +645,7 @@ const Overview: React.FC = () => {
 
             <button
               type="button"
-              className="flex shrink-0 items-center gap-1 text-xs font-semibold text-accent transition-colors hover:text-hover sm:text-sm"
+              className="flex shrink-0 items-center gap-1 text-xs font-semibold text-accent transition-colors hover:text-hover sm:text-sm btn"
             >
               <span className="hidden sm:inline">Service Menu</span>
               <span className="sm:hidden">Menu</span>
@@ -713,7 +713,7 @@ const Overview: React.FC = () => {
 
             <button
               type="button"
-              className="flex shrink-0 items-center gap-1 text-xs font-semibold text-accent transition-colors hover:text-hover sm:text-sm"
+              className="flex shrink-0 items-center gap-1 text-xs font-semibold text-accent transition-colors hover:text-hover sm:text-sm btn"
             >
               View All
               <FiArrowRight size={17} />
@@ -784,7 +784,7 @@ const Overview: React.FC = () => {
           <button
             type="button"
             onClick={() => setCurrentPage(1)}
-            className="flex shrink-0 items-center gap-1 text-xs font-medium text-accent transition hover:text-hover"
+            className="flex shrink-0 items-center gap-1 text-xs font-medium text-accent transition hover:text-hover btn"
           >
             View All
             <FiArrowRight size={14} />
@@ -857,7 +857,7 @@ const Overview: React.FC = () => {
               type="button"
               disabled={currentPage === 1}
               onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
-              className="flex items-center gap-1 rounded-lg bg-[#f4f4f2] px-3 py-2 text-[11px] font-medium text-gray-700 transition hover:bg-[#e9e6df] disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center gap-1 rounded-lg bg-[#f4f4f2] px-3 py-2 text-[11px] font-medium text-gray-700 transition hover:bg-[#e9e6df] disabled:cursor-not-allowed disabled:opacity-50 btn"
             >
               <FiChevronLeft size={13} />
               Previous
@@ -866,7 +866,7 @@ const Overview: React.FC = () => {
             <button
               type="button"
               onClick={() => setCurrentPage((page) => page + 1)}
-              className="flex items-center gap-1 rounded-lg bg-[#f4f4f2] px-3 py-2 text-[11px] font-medium text-gray-700 transition hover:bg-[#e9e6df]"
+              className="flex items-center gap-1 rounded-lg bg-[#f4f4f2] px-3 py-2 text-[11px] font-medium text-gray-700 transition hover:bg-[#e9e6df] btn"
             >
               Next
               <FiChevronRight size={13} />

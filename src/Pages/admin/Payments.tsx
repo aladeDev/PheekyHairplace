@@ -313,7 +313,7 @@ const Payments: React.FC = () => {
               type="button"
               title="View settlement feed"
               onClick={() => setNotice("Settlement feed refreshed.")}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e9e5dc] bg-white transition hover:bg-[#f6f0e2]"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e9e5dc] bg-white transition hover:bg-[#f6f0e2] btn"
             >
               <FiRefreshCw size={16} />
             </button>
@@ -321,7 +321,7 @@ const Payments: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowReceipt(true)}
-              className="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-dark transition hover:bg-hover"
+              className="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-dark transition hover:bg-hover btn"
             >
               <FiPlus size={17} />
               Log Transaction
@@ -416,7 +416,7 @@ const Payments: React.FC = () => {
               <button
                 type="button"
                 onClick={exportCSV}
-                className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#e9e5dc] px-3 text-xs font-medium transition hover:bg-[#faf7ef]"
+                className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#e9e5dc] px-3 text-xs font-medium transition hover:bg-[#faf7ef] btn"
               >
                 <FiDownload size={14} />
                 Download Audit CSV
@@ -427,7 +427,7 @@ const Payments: React.FC = () => {
                 onClick={() =>
                   setNotice("Reconciliation complete: demo data checked.")
                 }
-                className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#e9e5dc] px-3 text-xs font-medium transition hover:bg-[#faf7ef]"
+                className="flex h-10 items-center justify-center gap-2 rounded-lg border border-[#e9e5dc] px-3 text-xs font-medium transition hover:bg-[#faf7ef] btn"
               >
                 <FiRefreshCw size={14} />
                 Reconcile POS
@@ -436,7 +436,7 @@ const Payments: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowReceipt(true)}
-                className="flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-xs font-semibold text-dark transition hover:bg-hover"
+                className="flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-xs font-semibold text-dark transition hover:bg-hover btn"
               >
                 <FiPlus size={14} />
                 Log Cash/Terminal Receipt
@@ -460,7 +460,7 @@ const Payments: React.FC = () => {
                 type="button"
                 key={item}
                 onClick={() => changeChannel(item)}
-                className={`rounded-full px-3 py-1.5 text-[10px] font-medium transition ${
+                className={`btn rounded-full px-3 py-1.5 text-[10px] font-medium transition ${
                   channel === item
                     ? "bg-[#292925] text-white"
                     : "border border-[#eeeae2] bg-white text-[#77766f] hover:bg-[#f7f5f0]"
@@ -497,7 +497,7 @@ const Payments: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowDateFilter(!showDateFilter)}
-                className="flex h-8 items-center gap-2 rounded-lg border border-[#eeeae2] px-3 text-[11px] text-[#77766f] transition hover:bg-[#faf7ef]"
+                className="flex h-8 items-center gap-2 rounded-lg border border-[#eeeae2] px-3 text-[11px] text-[#77766f] transition hover:bg-[#faf7ef] btn"
               >
                 <FiCalendar size={13} />
                 {dateRange}
@@ -532,7 +532,7 @@ const Payments: React.FC = () => {
                         "Date range selected. Connect your date filter to your transaction API.",
                       );
                     }}
-                    className="w-full rounded-lg bg-primary py-2 text-xs font-semibold text-dark hover:bg-hover"
+                    className="w-full rounded-lg bg-primary py-2 text-xs font-semibold text-dark hover:bg-hover btn"
                   >
                     Apply date range
                   </button>
@@ -543,7 +543,7 @@ const Payments: React.FC = () => {
             <button
               type="button"
               onClick={resetFilters}
-              className="ml-auto flex items-center gap-1 text-[11px] text-[#80611c] hover:underline"
+              className="ml-auto flex items-center gap-1 text-[11px] text-[#80611c] hover:underline btn"
             >
               <FiFilter size={13} />
               Clear filters
@@ -654,7 +654,7 @@ const Payments: React.FC = () => {
                         type="button"
                         title="View transaction"
                         onClick={() => setSelected(item)}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#eeeae2] text-[#77766f] transition hover:border-[#b99a50] hover:bg-[#fbf4e5] hover:text-[#80611c]"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#eeeae2] text-[#77766f] transition hover:border-[#b99a50] hover:bg-[#fbf4e5] hover:text-[#80611c] btn"
                       >
                         <FiEye size={14} />
                       </button>
@@ -677,7 +677,7 @@ const Payments: React.FC = () => {
                       <button
                         type="button"
                         onClick={resetFilters}
-                        className="mt-3 text-xs font-semibold text-[#80611c] hover:underline"
+                        className="mt-3 text-xs font-semibold text-[#80611c] hover:underline btn"
                       >
                         Reset filters
                       </button>
@@ -710,7 +710,7 @@ const Payments: React.FC = () => {
                 type="button"
                 disabled={page === 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="flex h-8 items-center gap-1 rounded-lg border border-[#eeeae2] px-3 text-[11px] transition hover:bg-[#faf7ef] disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-8 items-center gap-1 rounded-lg border border-[#eeeae2] px-3 text-[11px] transition hover:bg-[#faf7ef] disabled:cursor-not-allowed disabled:opacity-40 btn"
               >
                 <FiChevronLeft size={13} />
                 Previous
@@ -731,7 +731,7 @@ const Payments: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setPage(number)}
-                      className={`h-8 min-w-8 rounded-lg px-2 text-[11px] transition ${
+                      className={`btn h-8 min-w-8 rounded-lg px-2 text-[11px] transition ${
                         page === number
                           ? "bg-primary font-semibold text-dark"
                           : "border border-[#eeeae2] hover:bg-[#faf7ef]"
@@ -746,7 +746,7 @@ const Payments: React.FC = () => {
                 type="button"
                 disabled={page === totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="flex h-8 items-center gap-1 rounded-lg border border-[#eeeae2] px-3 text-[11px] transition hover:bg-[#faf7ef] disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-8 items-center gap-1 rounded-lg border border-[#eeeae2] px-3 text-[11px] transition hover:bg-[#faf7ef] disabled:cursor-not-allowed disabled:opacity-40 btn"
               >
                 Next
                 <FiChevronRight size={13} />
@@ -795,7 +795,7 @@ const Payments: React.FC = () => {
           <button
             type="button"
             onClick={() => setNotice("")}
-            className="ml-2 text-lg leading-none text-[#96948c] hover:text-black"
+            className="ml-2 text-lg leading-none text-[#96948c] hover:text-black btn"
           >
             ×
           </button>

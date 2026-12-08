@@ -176,7 +176,7 @@ const Services = () => {
         <button
           type="button"
           onClick={startNewService}
-          className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-dark transition hover:bg-hover"
+          className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-dark transition hover:bg-hover btn"
         >
           <FiPlus /> Add service
         </button>
@@ -195,7 +195,7 @@ const Services = () => {
                 <button
                   type="button"
                   onClick={() => editService(service)}
-                  className="border border-[#e5e0d8] px-3 py-2 text-xs font-medium text-[#39352f] hover:bg-[#f7f5f1]"
+                  className="border border-[#e5e0d8] px-3 py-2 text-xs font-medium text-[#39352f] hover:bg-[#f7f5f1] btn"
                 >
                   Edit
                 </button>
@@ -203,7 +203,7 @@ const Services = () => {
                   type="button"
                   title={`Delete ${service.name}`}
                   onClick={() => handleDelete(service.id)}
-                  className="p-2 text-[#8c514a] hover:bg-[#fbf2ef]"
+                  className="p-2 text-[#8c514a] hover:bg-[#fbf2ef] btn"
                 >
                   <FiTrash2 aria-hidden="true" />
                 </button>
@@ -224,7 +224,7 @@ const Services = () => {
               <button
                 type="button"
                 onClick={startNewService}
-                className="inline-flex items-center gap-1 text-xs text-[#6b6258] hover:text-[#24231f]"
+                className="inline-flex items-center gap-1 text-xs text-[#6b6258] hover:text-[#24231f] btn"
               >
                 <FiX /> Cancel
               </button>
@@ -258,7 +258,7 @@ const Services = () => {
             <button
               type="button"
               onClick={handleSave}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-medium text-dark transition hover:bg-hover"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-medium text-dark transition hover:bg-hover btn"
             >
               <FiSave /> Save service
             </button>

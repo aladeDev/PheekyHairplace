@@ -301,11 +301,11 @@ const Home = () => {
             </p>
 
             <div className="mt-8 flex  gap-4 justify-center items-center lg:justify-start">
-              <button className="group inline-flex items-center cursor-pointer gap-3 rounded-md bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white shadow-lg shadow-accent/20 transition-all duration-300 hover:bg-hover">
+              <button className="group btn inline-flex items-center cursor-pointer gap-3 rounded-md bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white shadow-lg shadow-accent/20 transition-all duration-300 hover:bg-hover">
                 Shop Wigs
               </button>
 
-              <button className="inline-flex items-center gap-3 cursor-pointer  rounded-md border border-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-dark transition-all duration-300 hover:bg-accent hover:text-white">
+              <button className="inline-flex items-center gap-3 cursor-pointer  rounded-md border border-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-dark transition-all duration-300 hover:bg-deep-rose hover:text-white btn">
                 Book a Session
               </button>
             </div>
@@ -385,7 +385,7 @@ const Home = () => {
 
             <button
               onClick={() => navigate("/wigcollections")}
-              className="group inline-flex items-center gap-2 self-start pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-dark transition-colors hover:text-primary md:self-auto"
+              className="group inline-flex items-center gap-2 self-start pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-dark transition-colors hover:text-primary md:self-auto btn"
             >
               <span>View all new arrivals</span>
               <IoIosArrowRoundForward className="text-lg transition-transform duration-300 group-hover:translate-x-1" />
@@ -413,7 +413,7 @@ const Home = () => {
                       if (product) toggleWishlist(product);
                     }}
                     aria-label={`Add ${wig.name} to wishlist`}
-                    className={`absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 transition-colors hover:bg-primary hover:text-white ${
+                    className={`btn absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 transition-colors hover:bg-primary hover:text-white ${
                       isInWishlist(wig.id) ? "text-primary" : "text-dark/70"
                     }`}
                   >
@@ -731,7 +731,7 @@ const Home = () => {
           onClick={() => scrollToTestimonial(index)}
           aria-label={`Go to testimonial ${index + 1}`}
           aria-pressed={activeTestimonial === index}
-          className={`h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${
+          className={`btn h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${
             activeTestimonial === index
               ? "bg-deep-rose"
               : "bg-gray-400/50 hover:bg-gray-500"

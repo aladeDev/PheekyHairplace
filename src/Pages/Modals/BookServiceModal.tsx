@@ -142,7 +142,7 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close booking modal"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition hover:bg-red-50 hover:text-red-500"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition hover:bg-red-50 hover:text-red-500 btn"
           >
             <FiX size={21} />
           </button>
@@ -384,7 +384,7 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="w-full rounded-xl border border-gray-200 px-6 py-3 text-sm font-semibold text-gray-600 transition hover:bg-gray-50 sm:w-auto"
+                    className="w-full rounded-xl border border-gray-200 px-6 py-3 text-sm font-semibold text-gray-600 transition hover:bg-gray-50 sm:w-auto btn"
                   >
                     Cancel
                   </button>
@@ -392,7 +392,7 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full rounded-xl bg-[#d4af6a] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#bd9650] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                    className="w-full rounded-xl bg-[#d4af6a] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#bd9650] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto btn"
                   >
                     {isSubmitting ? "Booking..." : "Book Appointment"}
                   </button>

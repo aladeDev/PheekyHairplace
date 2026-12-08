@@ -76,7 +76,7 @@ const Navbar = () => {
                 `transition-colors duration-200 py-2 ${
                   isActive
                     ? "border-b-2 border-primary text-primary italic"
-                    : "text-dark hover:text-primary"
+                    : "text-dark hover:text-deep-rose"
                 }`
               }
             >
@@ -85,7 +85,7 @@ const Navbar = () => {
           ))}
           <div className="flex lg:hidden items-center gap-8 pt-8 border-t border-gray-200 w-full justify-center">
             <button
-              className="text-2xl"
+              className="text-2xl "
               onClick={() => {
                 setOpen(false);
                 navigate("/login");
@@ -95,7 +95,7 @@ const Navbar = () => {
             </button>
 
             <button
-              className="relative text-2xl"
+              className="relative text-2xl "
               onClick={() => {
                 setOpen(false);
                 navigate("/cart");
@@ -110,7 +110,7 @@ const Navbar = () => {
             </button>
 
             <button
-              className="relative text-2xl"
+              className="relative text-2xl "
               onClick={() => {
                 setOpen(false);
                 navigate("/wishlist");
@@ -128,14 +128,14 @@ const Navbar = () => {
 
         <div className="hidden lg:flex items-center gap-5 lg:px-4">
           <button
-            className="text-xl hover:text-primary transition"
+            className="text-xl hover:text-deep-rose transition "
             onClick={() => navigate("/login")}
           >
             <FaRegUser />
           </button>
 
           <button
-            className="relative text-xl hover:text-primary transition"
+            className="relative text-xl hover:text-deep-rose transition"
             onClick={() => navigate("/cart")}
           >
             <FiShoppingBag />
@@ -147,7 +147,7 @@ const Navbar = () => {
           </button>
 
           <button
-            className="relative text-xl hover:text-primary transition"
+            className="relative text-xl hover:text-deep-rose transition"
             onClick={() => navigate("/wishlist")}
           >
             <FaRegHeart />
