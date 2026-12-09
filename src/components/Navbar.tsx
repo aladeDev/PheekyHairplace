@@ -140,7 +140,7 @@ const Navbar = () => {
           >
             <FiShoppingBag />
             {cart.length > 0 && (
-              <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-white">
+              <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-deep-rose text-[10px] font-semibold text-white">
                 {cart.length}
               </span>
             )}
@@ -152,7 +152,7 @@ const Navbar = () => {
           >
             <FaRegHeart />
             {wishlistCount > 0 && (
-              <span className="absolute -top-2 -right-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-black px-1.5 text-[10px] font-semibold text-white">
+              <span className="absolute -top-2 -right-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-deep-rose px-1.5 text-[10px] font-semibold text-white">
                 {wishlistCount}
               </span>
             )}

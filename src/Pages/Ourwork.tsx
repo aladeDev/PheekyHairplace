@@ -1,5 +1,5 @@
 import assets from "../assets/assets";
- import { FiCheck } from "react-icons/fi";
+import { FiCheck } from "react-icons/fi";
 import { PiStarFourBold } from "react-icons/pi";
 import PageHero from "../components/PageHero";
 
@@ -66,7 +66,7 @@ const Ourwork = () => {
       >
         <a
           href="#gallery"
-          className="group inline-flex items-center gap-3 rounded-md bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-hover"
+          className="group inline-flex items-center gap-3 rounded-md bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 btn"
         >
           Explore our work
         </a>

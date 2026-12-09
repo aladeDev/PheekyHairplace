@@ -305,7 +305,7 @@ const Home = () => {
                 Shop Wigs
               </button>
 
-              <button className="inline-flex items-center gap-3 cursor-pointer  rounded-md border border-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-dark transition-all duration-300 hover:bg-deep-rose hover:text-white btn">
+              <button className="inline-flex items-center gap-3 cursor-pointer  rounded-md border border-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:bg-deep-rose hover:text-white btn">
                 Book a Session
               </button>
             </div>
@@ -385,7 +385,7 @@ const Home = () => {
 
             <button
               onClick={() => navigate("/wigcollections")}
-              className="group inline-flex items-center gap-2 self-start pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-dark transition-colors hover:text-primary md:self-auto btn"
+              className="group inline-flex items-center gap-2 self-start pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-dark transition-colors hover:text-primary md:self-auto "
             >
               <span>View all new arrivals</span>
               <IoIosArrowRoundForward className="text-lg transition-transform duration-300 group-hover:translate-x-1" />
@@ -733,7 +733,7 @@ const Home = () => {
           aria-pressed={activeTestimonial === index}
           className={`btn h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${
             activeTestimonial === index
-              ? "bg-deep-rose"
+              ? "bg-primary"
               : "bg-gray-400/50 hover:bg-gray-500"
           }`}
         />

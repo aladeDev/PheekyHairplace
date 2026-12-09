@@ -89,7 +89,7 @@ const Footer = () => {
                   key={social.label}
                   href={social.link}
                   aria-label={social.label}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f3a1b8] text-sm text-[#211516] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-deep-rose text-sm text-black transition-all duration-300 hover:-translate-y-1 hover:bg-white"
                 >
                   {social.icon}
                 </a>

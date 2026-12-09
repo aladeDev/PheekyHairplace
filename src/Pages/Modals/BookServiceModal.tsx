@@ -125,7 +125,7 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
         {/* Modal Header */}
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-gray-100 px-4 py-4 sm:px-8 sm:py-5">
           <div className="min-w-0 flex-1">
-            <div className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#b38a45]">
+            <div className="mb-1 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-accent">
               <FiScissors />
               Salon Appointment
             </div>
@@ -142,9 +142,9 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close booking modal"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition hover:bg-red-50 hover:text-red-500 btn"
+            className="flex  shrink-0 items-center justify-center  text-black transition  hover:cursor-pointer"
           >
-            <FiX size={21} />
+            <FiX size={24} />
           </button>
         </div>
 
@@ -179,7 +179,7 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
                     {/* Full Name */}
                     <div>
                       <label htmlFor="fullName" className={labelClass}>
-                        Full Name 
+                        Full Name
                       </label>
 
                       <div className="relative">
@@ -299,7 +299,6 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
                       <div>
                         <label htmlFor="date" className={labelClass}>
                           Appointment Date{" "}
-                         
                         </label>
 
                         <div className="relative">
@@ -324,7 +323,6 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
                       <div>
                         <label htmlFor="time" className={labelClass}>
                           Appointment Time{" "}
-                         
                         </label>
 
                         <div className="relative">
@@ -384,7 +382,7 @@ const BookServiceModal: React.FC<BookServiceModalProps> = ({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="w-full rounded-xl border border-gray-200 px-6 py-3 text-sm font-semibold text-gray-600 transition hover:bg-gray-50 sm:w-auto btn"
+                    className="w-full rounded-xl border border-gray-200 px-6 py-3 text-sm font-semibold text-white transition hover:bg-gray-50 sm:w-auto btn"
                   >
                     Cancel
                   </button>

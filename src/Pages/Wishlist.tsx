@@ -21,7 +21,7 @@ const Wishlist = () => {
       >
         <Link
           to="/shop"
-          className="inline-flex items-center gap-3 rounded-md bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-hover"
+          className="inline-flex items-center gap-3 rounded-md btn px-8 py-4 text-[11px] font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-1 hover:bg-hover"
         >
           Explore the shop
         </Link>
@@ -81,14 +81,14 @@ const Wishlist = () => {
                     <div className="mt-6 flex gap-3 sm:hidden">
                       <button
                         onClick={() => removeFromWishlist(product.id)}
-                        className="flex-1 rounded-lg border border-gray-300 px-4 py-3 text-sm font-semibold text-black transition hover:border-red-400 hover:text-red-500 btn"
+                        className="flex-1 rounded-lg border border-gray-300 px-4 py-3 text-sm font-semibold text-black transition hover:border-red-400 hover:text-red-500"
                       >
                         Remove
                       </button>
 
                       <button
                         onClick={() => addToCart(product)}
-                        className="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-accent btn"
+                        className="flex items-center justify-center gap-2 rounded-lg  px-4 py-3 text-sm font-semibold text-white transition btn"
                       >
                         <FiShoppingBag />
                         Add to Cart
@@ -100,14 +100,14 @@ const Wishlist = () => {
                   <div className="hidden items-center gap-6 px-6 sm:flex">
                     <button
                       onClick={() => removeFromWishlist(product.id)}
-                      className="rounded-lg px-4 py-2 text-base font-medium text-accent transition hover:border hover:text-red-500 btn"
+                      className="rounded-md px-4 py-2 text-base font-medium hover:text-white transition hover:border border border-deep-rose hover:bg-red-400"
                     >
                       Remove
                     </button>
 
                     <button
                       onClick={() => addToCart(product)}
-                      className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-base font-semibold text-white shadow-md transition duration-300 hover:bg-accent hover:shadow-lg btn"
+                      className="flex items-center gap-2 rounded-md  bg-primary px-4 py-2 text-base font-semibold text-white shadow-md transition duration-300 btn hover:shadow-lg"
                     >
                       <FiShoppingBag />
                       Add to Cart

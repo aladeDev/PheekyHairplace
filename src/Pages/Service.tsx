@@ -115,7 +115,7 @@ const Services = () => {
                   <button
                     type="button"
                     onClick={() => openBooking(service.title)}
-                    className="mt-5 inline-flex h-11 w-full items-center justify-center gap-3 rounded-md bg-primary px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] text-light shadow-lg transition-all duration-300 hover:bg-secondary hover:text-accent btn"
+                    className="mt-5 inline-flex h-11 w-full items-center justify-center gap-3 rounded-md btn hover:text-white px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] text-light shadow-lg transition-all duration-300 hover:bg-secondary hover:text-accent btn"
                   >
                     Book Now
                     <FiArrowRight />
@@ -175,7 +175,7 @@ const Services = () => {
                 onClick={() =>
                   openBooking("Full Wig Construction & Customization")
                 }
-                className="w-full h-12  text-light uppercase tracking-[0.2em] text-xs  hover:text-accent justify-center mt-10 inline-flex items-center gap-3 bg-primary hover:bg-secondary transition-all duration-300 t px-8 py-3 rounded-md font-medium shadow-lg btn"
+                className="w-full h-12  text-light uppercase tracking-[0.2em] text-xs  hover:text-white justify-center mt-10 inline-flex items-center gap-3 bg-primary hover:bg-secondary transition-all duration-300 t px-8 py-3 rounded-md font-medium shadow-lg btn"
               >
                 Request Custom Order
                 <FiArrowRight />
@@ -226,7 +226,7 @@ const Services = () => {
                   <button
                     type="button"
                     onClick={() => openBooking(service.name)}
-                    className="w-full h-12  text-light uppercase tracking-[0.2em] text-xs  hover:text-accent justify-center mt-10 inline-flex items-center gap-3 bg-primary hover:bg-secondary transition-all duration-300 t px-8 py-3 rounded-md font-medium shadow-lg btn"
+                    className="w-full h-12  text-light uppercase tracking-[0.2em] text-xs  hover:text-white justify-center mt-10 inline-flex items-center gap-3 bg-primary hover:bg-secondary transition-all duration-300 t px-8 py-3 rounded-md font-medium shadow-lg btn"
                   >
                     Book Service
                   </button>
@@ -285,7 +285,7 @@ const Services = () => {
                 <button
                   type="button"
                   onClick={() => openBooking("Bridal Styling Package")}
-                  className="w-full h-12  text-light uppercase tracking-[0.2em] text-xs  hover:text-accent justify-center mt-10 inline-flex items-center gap-3 bg-primary hover:bg-secondary transition-all duration-300 t px-8 py-3 rounded-md font-medium shadow-lg btn"
+                  className="w-full h-12  text-light uppercase tracking-[0.2em] text-xs  hover:text-white justify-center mt-10 inline-flex items-center gap-3 bg-primary hover:bg-secondary transition-all duration-300 t px-8 py-3 rounded-md font-medium shadow-lg btn"
                 >
                   Enquire Now
                   <FiArrowRight />
